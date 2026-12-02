@@ -42,3 +42,8 @@
 .markdown-reading-view, .markdown-source-view { position: relative; }
 
 @media (prefers-reduced-motion: reduce) { .view-content > .aio-discord-badge { animation: none; } }
+
+/* Update notice */
+.aio-update-notice .aio-update-title { font-weight: 750; margin-bottom: 4px; }
+.aio-update-notice .aio-update-body { font-size: 12.5px; opacity: .85; margin-bottom: 8px; }
+.aio-update-notice .aio-update-actions { display: flex; gap: 8px; flex-wrap: wrap; }

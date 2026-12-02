@@ -3,5 +3,9 @@
   "showOnGraph": true,
   "showOnNewTab": true,
   "showFeedbackButton": true,
-  "feedbackChannel": "#vault-feedback"
+  "feedbackChannel": "#vault-feedback",
+  "checkForUpdates": true,
+  "updateRepo": "all-in-one-vault/all-in-one",
+  "lastUpdateCheck": 0,
+  "skippedVersion": ""
 }

@@ -2,11 +2,31 @@
 // - Graph view and New tab: a glowing "Join the Discord" badge in the corner.
 // - Every note: a small "Suggest a fix" button that copies the note's name and opens the Discord,
 //   so readers can report mistakes or ideas so fixes can reach everyone's copy.
+// - Update notice: once or twice a day, asks GitHub for the vault's latest release and, if it is newer than
+//   this copy (VERSION.txt), shows a notice with a download link. It only reads; it never changes any file
+//   in the vault. Turn it off in Settings -> All-in-One Community.
 // The invite link lives in this plugin's settings (Settings -> All-in-One Community) or in data.json.
-const { Plugin, PluginSettingTab, Setting, Notice } = require("obsidian");
+const { Plugin, PluginSettingTab, Setting, Notice, requestUrl } = require("obsidian");
 
 const PLACEHOLDER = "YOUR_DISCORD_INVITE_LINK";
-const DEFAULTS = { discordInvite: PLACEHOLDER, showOnGraph: true, showOnNewTab: true, showFeedbackButton: true, feedbackChannel: "#vault-feedback" };
+const DEFAULTS = { discordInvite: PLACEHOLDER, showOnGraph: true, showOnNewTab: true, showFeedbackButton: true, feedbackChannel: "#vault-feedback",
+  checkForUpdates: true, updateRepo: "all-in-one-vault/all-in-one", lastUpdateCheck: 0, skippedVersion: "" };
+const CHECK_EVERY_MS = 12 * 60 * 60 * 1000;
+
+// "v1.10" -> [1, 10]; compares part by part so v1.10 is newer than v1.9.
+function parseVersion(v) {
+  const m = String(v || "").match(/v?(\d+(?:\.\d+)*)/i);
+  return m ? m[1].split(".").map(Number) : null;
+}
+function isNewer(remote, local) {
+  const a = parseVersion(remote), b = parseVersion(local);
+  if (!a || !b) return false;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const x = a[i] || 0, y = b[i] || 0;
+    if (x !== y) return x > y;
+  }
+  return false;
+}
 
 module.exports = class AioCommunity extends Plugin {
   async onload() {
@@ -18,6 +38,61 @@ module.exports = class AioCommunity extends Plugin {
     this.registerEvent(this.app.workspace.on("active-leaf-change", refresh));
     this.registerEvent(this.app.workspace.on("file-open", refresh));
     this.addCommand({ id: "open-discord", name: "Open the community Discord", callback: () => this.openDiscord() });
+    this.addCommand({ id: "check-for-updates", name: "Check for a new version of the vault", callback: () => this.checkForUpdates(true) });
+    this.app.workspace.onLayoutReady(() => {
+      this.updateTimer = window.setTimeout(() => this.checkForUpdates(false), 8000);
+    });
+  }
+
+  async localVersion() {
+    for (const path of ["VERSION.txt", "Notes/.tools/VERSION"]) {
+      try {
+        const text = await this.app.vault.adapter.read(path);
+        const m = text.match(/v\d+(?:\.\d+)*/i);
+        if (m) return m[0];
+      } catch (e) { /* file not in this copy */ }
+    }
+    return "";
+  }
+
+  // manual = run from the command palette: ignores the once-a-day limit and "skip", and always reports back.
+  async checkForUpdates(manual) {
+    if (!manual && (!this.settings.checkForUpdates || Date.now() - (this.settings.lastUpdateCheck || 0) < CHECK_EVERY_MS)) return;
+    const local = await this.localVersion();
+    if (!local) { if (manual) new Notice("Can't tell which version this copy is (VERSION.txt is missing)."); return; }
+    let release;
+    try {
+      const res = await requestUrl({ url: `https://api.github.com/repos/${this.settings.updateRepo}/releases/latest`,
+        headers: { Accept: "application/vnd.github+json" }, throw: false });
+      if (res.status !== 200) throw new Error(`GitHub answered ${res.status}`);
+      release = res.json;
+    } catch (e) {
+      if (manual) new Notice(`Couldn't check for updates: ${e.message || e}`);
+      return;   // offline or rate-limited: try again next time Obsidian opens
+    }
+    this.settings.lastUpdateCheck = Date.now();
+    await this.saveData(this.settings);
+    const latest = release && release.tag_name;
+    if (!latest || !isNewer(latest, local)) {
+      if (manual) new Notice(`You have the latest version (${local}).`);
+      return;
+    }
+    if (!manual && this.settings.skippedVersion === latest) return;
+    this.showUpdateNotice(local, latest, release.html_url || `https://github.com/${this.settings.updateRepo}/releases/latest`);
+  }
+
+  showUpdateNotice(local, latest, url) {
+    const frag = createFragment((f) => {
+      f.createEl("div", { cls: "aio-update-title", text: `All-in-One ${latest} is out` });
+      f.createEl("div", { cls: "aio-update-body", text: `You have ${local}. Download the new zip, then copy your My Notes folder into it (Start Here → Updating).` });
+      const row = f.createDiv({ cls: "aio-update-actions" });
+      const get = row.createEl("button", { cls: "mod-cta", text: "See what's new" });
+      const skip = row.createEl("button", { text: "Skip this version" });
+      get.addEventListener("click", () => { window.open(url, "_blank"); notice.hide(); });
+      skip.addEventListener("click", async () => { this.settings.skippedVersion = latest; await this.saveData(this.settings); notice.hide(); });
+    });
+    const notice = new Notice(frag, 0);   // stays until clicked
+    if (notice.noticeEl) notice.noticeEl.addClass("aio-update-notice");
   }
 
   hasInvite() {
@@ -82,6 +157,7 @@ module.exports = class AioCommunity extends Plugin {
   }
 
   onunload() {
+    if (this.updateTimer) window.clearTimeout(this.updateTimer);
     document.querySelectorAll(".aio-discord-badge, .aio-feedback").forEach((n) => n.remove());
   }
 
@@ -105,5 +181,9 @@ class AioCommunitySettings extends PluginSettingTab {
     for (const [key, name] of [["showOnGraph", "Show the Discord badge on the graph"], ["showOnNewTab", "Show the Discord badge on new tabs"], ["showFeedbackButton", "Show 'Suggest a fix' on notes"]]) {
       new Setting(containerEl).setName(name).addToggle((t) => t.setValue(this.plugin.settings[key]).onChange(async (v) => { this.plugin.settings[key] = v; await this.plugin.saveSettings(); }));
     }
+    new Setting(containerEl).setName("Tell me when a new version is out")
+      .setDesc("Up to twice a day, asks GitHub for the latest release of the vault. Nothing about you or your notes is sent, and no files are changed.")
+      .addToggle((t) => t.setValue(this.plugin.settings.checkForUpdates).onChange(async (v) => { this.plugin.settings.checkForUpdates = v; await this.plugin.saveSettings(); }))
+      .addButton((b) => b.setButtonText("Check now").onClick(() => this.plugin.checkForUpdates(true)));
   }
 }

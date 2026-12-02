@@ -11,7 +11,7 @@ level: beginner
 
 # 🚀 Start Here
 
-**Version:** <!--aio-version-->v1.0 · 2026-11-28<!--/aio-version--> · see [[Changelog]] for what's new.
+**Version:** <!--aio-version-->v1.1 · 2026-12-02<!--/aio-version--> · see [[Changelog]] for what's new.
 
 > [!summary] Welcome, builder
 > - This vault is a **free, giant knowledge base for making things**: apps, programs, websites, tools, bots and Roblox games. It covers ideas, design, code, testing, shipping and selling.
@@ -22,7 +22,7 @@ level: beginner
 1. **Open the folder as a vault** in [Obsidian](https://obsidian.md) (free): *Open folder as vault* → pick this folder.
 2. When Obsidian asks, choose **Trust author and enable plugins**. The look (space theme, coloured sections, glowing graph, folder icons) comes from the included theme, CSS snippets and plugins:
    - Theme: **Nebula**. CSS snippets: the `*-galaxy.css` files in `.obsidian/snippets`.
-   - Plugins: **Homepage** (opens [[Home]] on launch), **Iconize** (folder icons), **Style Settings**, **New 3D Graph**, **All-in-One Rainbow Threads** (colours the graph's links) and **All-in-One Community** (the Discord badge and the *Suggest a fix* button). Credits: [[Credits and Licences]].
+   - Plugins: **Homepage** (opens [[Home]] on launch), **Iconize** (folder icons), **Style Settings**, **New 3D Graph**, **All-in-One Rainbow Threads** (colours the graph's links) and **All-in-One Community** (the Discord badge, the *Suggest a fix* button and the new-version notice). Credits: [[Credits and Licences]].
 3. If something looks plain, go to *Settings → Appearance*: check the theme is **Nebula** and the CSS snippets are switched on. Then reload Obsidian (*Ctrl/Cmd + P → "Reload app without saving"*).
 4. Open the **graph view** (*Ctrl/Cmd + G*) to see every section as its own coloured galaxy. For the 3D version, use *Ctrl/Cmd + P → "New 3D Graph: Open 3d graph"*.
 
@@ -75,7 +75,7 @@ level: beginner
 - **Licence:** notes are CC BY-NC 4.0 (share with credit, don't sell); code is MIT (use it in your own products). See [[LICENSE]] and [[Credits and Licences]].
 
 ## 7. Updating to a new version
-New versions are announced in the Discord and published on [GitHub](https://github.com/all-in-one-vault/all-in-one/releases). Your version number is at the top of this page, and [[Changelog]] lists what changed in each one.
+New versions are announced in the Discord and published on [GitHub](https://github.com/all-in-one-vault/all-in-one/releases). The vault also tells you itself: when a newer version is out, a notice appears with a link to it (it checks GitHub up to twice a day, sends nothing about you, and never changes your files). Turn it off or check by hand in Settings → All-in-One Community. Your version number is at the top of this page, and [[Changelog]] lists what changed in each one.
 1. Download the new zip.
 2. Close Obsidian.
 3. Rename the old vault folder to something like `All-in-One (old)`.

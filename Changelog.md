@@ -1,6 +1,6 @@
 ---
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-02
 tags: [vault, changelog]
 source: claude-chat
 type: guide
@@ -12,6 +12,12 @@ level: beginner
 # 📜 Changelog
 
 Your version is shown at the top of [[Start Here]] and at the bottom of [[Home]]. To update, follow *Updating to a new version* in [[Start Here]].
+
+## v1.1 · 2026-12-02
+- **New-version notice:** the vault now tells you when a newer version is released, with a link to download it. It checks GitHub up to twice a day, sends nothing about you and never changes your files. Turn it off, or check by hand, in Settings → All-in-One Community (or the command "Check for a new version of the vault").
+- **Your copy is fully yours:** edit any note, add your own, and let your AI save what it learns. New `My Notes` folder for your own notes; copy it across when you update. Nothing you change reaches anyone else.
+- **AI tools can save notes:** the MCP server has a new `add_note` tool that saves lessons into `My Notes` (it never overwrites a note unless asked and refuses keys and tokens).
+- **On GitHub:** [all-in-one-vault/all-in-one](https://github.com/all-in-one-vault/all-in-one). Suggest fixes and new notes with an issue or pull request; see [[CONTRIBUTING]].
 
 ## v1.0 · 2026-11-28
 First public release.

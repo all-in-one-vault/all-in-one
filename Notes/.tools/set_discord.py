@@ -24,7 +24,7 @@ def main() -> int:
         return 1
     link = sys.argv[1].rstrip("/")
     changed = 0
-    for md in VAULT.rglob("*.md"):
+    for md in [*VAULT.rglob("*.md"), *(VAULT / "Notes" / ".tools" / "github").rglob("*.yml")]:
         if any(p in (".obsidian", ".trash") for p in md.parts):
             continue
         t = md.read_text(encoding="utf-8")

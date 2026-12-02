@@ -67,15 +67,15 @@ level: beginner
 - **Code:** code blocks say whether they were compiled, run or tested. "Not run — check before use" means it's a careful sketch, so test it before shipping.
 - **Not advice:** the selling, tax and legal notes are general information, not legal or financial advice. They compare regions (such as the UK, US and EU) rather than assuming one country. Check the rules where you live.
 - **Dates:** facts were researched in November 2026. Tech moves fast, so re-check versions, prices and store rules.
-- **Your copy is yours, and it's private.** Edit any note, add your own, and let your AI save what it learns. Nothing you add or change ever reaches anyone else's vault. Put your own notes in the `My Notes` folder so they're easy to keep when you update. Want a fix in the shared vault for everyone? Suggest it in the Discord.
-- **Found a mistake or have an idea that would help everyone?** Suggest it in the Discord. Good additions get added to the next version for all users.
+- **Your copy is yours, and it's private.** Edit any note, add your own, and let your AI save what it learns. Nothing you add or change ever reaches anyone else's vault. Put your own notes in the `My Notes` folder so they're easy to keep when you update. Want a fix in the shared vault for everyone? Suggest it in the Discord or on GitHub.
+- **Found a mistake or have an idea that would help everyone?** Suggest it in the Discord, or on [GitHub](https://github.com/all-in-one-vault/all-in-one) with an issue or pull request (see [[CONTRIBUTING]]). Only the maintainer merges changes; good additions go into the next version for all users.
 
 ## 6. Community
 - **[Join the Discord](YOUR_DISCORD_INVITE_LINK)** to share what you build, ask questions, suggest notes and get updates. The badge on the graph and new-tab screens links there too.
 - **Licence:** notes are CC BY-NC 4.0 (share with credit, don't sell); code is MIT (use it in your own products). See [[LICENSE]] and [[Credits and Licences]].
 
 ## 7. Updating to a new version
-New versions are announced in the Discord. Your version number is at the top of this page, and [[Changelog]] lists what changed in each one.
+New versions are announced in the Discord and published on [GitHub](https://github.com/all-in-one-vault/all-in-one/releases). Your version number is at the top of this page, and [[Changelog]] lists what changed in each one.
 1. Download the new zip.
 2. Close Obsidian.
 3. Rename the old vault folder to something like `All-in-One (old)`.

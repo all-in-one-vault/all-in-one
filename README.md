@@ -11,7 +11,7 @@ browser extensions, CLIs and AI-powered apps** — on your own or with an AI cod
 
 ## Get started
 1. Install [Obsidian](https://obsidian.md) (free).
-2. Unzip this folder, then in Obsidian choose **Open folder as vault** and pick it.
+2. Download the vault (green **Code** button, then **Download ZIP**, or `git clone https://github.com/all-in-one-vault/all-in-one.git`) and unzip it. In Obsidian choose **Open folder as vault** and pick it.
 3. When asked, choose **Trust author and enable plugins** (needed for the space theme, Home page and graph effects).
 4. Open **Start Here** for a tour.
 
@@ -23,6 +23,8 @@ browser extensions, CLIs and AI-powered apps** — on your own or with an AI cod
 
 ## Community
 Updates, help and showcase: **[Join the Discord](YOUR_DISCORD_INVITE_LINK)**. Found a mistake? Use the **💬 Suggest a fix** button on any note.
+
+**Improve the shared vault:** open an [issue](https://github.com/all-in-one-vault/all-in-one/issues/new/choose) or a pull request. Only the maintainer merges changes, so nothing reaches everyone's copy until it's reviewed. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 Notes: **CC BY-NC 4.0** (share and adapt with credit, don't sell). Code: **MIT** (use it in your own products, paid or free).

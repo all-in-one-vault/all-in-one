@@ -6,8 +6,8 @@ reaches anyone else. This page is only about improving the **shared** version th
 Only the maintainer changes the shared vault. You can suggest changes in three ways, easiest first:
 
 1. **Discord:** post in the feedback channel (the "Suggest a fix" button in any note copies the note name for you).
-2. **GitHub issue:** open an issue with the "Fix a note", "New note idea" or "Starter or tool problem" form.
-3. **Pull request:** fork the repository, make the change, and open a pull request. The maintainer reviews it, and
+2. **GitHub issue:** [open an issue](https://github.com/all-in-one-vault/all-in-one/issues/new/choose) with the "Fix a note", "New note idea" or "Starter or tool problem" form.
+3. **Pull request:** fork [the repository](https://github.com/all-in-one-vault/all-in-one), make the change, and open a pull request. The maintainer reviews it, and
    checks run automatically. Nothing reaches the shared vault until it is merged.
 
 ## What makes a good change

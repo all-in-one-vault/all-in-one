@@ -1,0 +1,25 @@
+# build output
+bin/
+obj/
+publish/
+artifacts/
+Releases/
+TestResults/
+*.nupkg
+*.snupkg
+coverage*.xml
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+# secrets: never commit keys, certs or local settings
+*.pfx
+*.p12
+*.snk
+*.pem
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+secrets.json

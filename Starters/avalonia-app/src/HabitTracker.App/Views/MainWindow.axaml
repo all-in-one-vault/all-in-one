@@ -1,0 +1,45 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:HabitTracker.App.ViewModels"
+        x:Class="HabitTracker.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        x:Name="Root"
+        Title="Habit Tracker"
+        Width="420" Height="560" MinWidth="320" MinHeight="400">
+  <DockPanel Margin="16">
+    <TextBlock DockPanel.Dock="Top" Text="Today" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,12" />
+
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+      <TextBox x:Name="NewHabitBox" Text="{Binding NewName}" PlaceholderText="New habit, e.g. Read 20 pages" MaxLength="60" />
+      <Button x:Name="AddButton" Grid.Column="1" Content="Add" Margin="8,0,0,0"
+              Command="{Binding AddCommand}" IsDefault="True" />
+    </Grid>
+
+    <TextBlock DockPanel.Dock="Top" Text="{Binding Error}" Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+               IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" TextWrapping="Wrap" />
+
+    <Panel>
+      <TextBlock Text="No habits yet. Add one above." Opacity="0.6" HorizontalAlignment="Center" VerticalAlignment="Center"
+                 IsVisible="{Binding !Habits.Count}" />
+      <ListBox x:Name="HabitList" ItemsSource="{Binding Habits}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:HabitItemViewModel">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <CheckBox IsChecked="{Binding DoneToday, Mode=OneWay}"
+                        Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).ToggleCommand}"
+                        CommandParameter="{Binding}"
+                        AutomationProperties.Name="{Binding Name}" />
+              <StackPanel Grid.Column="1" Margin="8,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding StreakText}" Opacity="0.7" FontSize="12" />
+              </StackPanel>
+              <Button Grid.Column="2" Content="Remove" Classes="subtle"
+                      Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).RemoveCommand}"
+                      CommandParameter="{Binding}" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Panel>
+  </DockPanel>
+</Window>

@@ -1,0 +1,59 @@
+<Project>
+  <!-- Applies to EVERY project under this folder. Keep it stack-neutral. -->
+  <PropertyGroup Label="Identity">
+    <Company>YourCompany</Company>
+    <Authors>YourCompany</Authors>
+    <Product>MySolution</Product>
+    <Copyright>© 2026 YourCompany</Copyright>
+    <Version>0.1.0</Version>                          <!-- CI overrides with -p:Version=1.2.3 from the tag -->
+    <NeutralLanguage>en-GB</NeutralLanguage>
+    <RepositoryUrl>https://github.com/YOUR_GITHUB_USER/MySolution</RepositoryUrl>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Language">
+    <TargetFramework>net10.0</TargetFramework>         <!-- default; Windows/UI projects override -->
+    <LangVersion>latest</LangVersion>                  <!-- C# 14 on the .NET 10 SDK -->
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization Condition="'$(InvariantGlobalization)' == ''">false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Analysis">
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile> <!-- needed for IDE0005 in build -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>                  <!-- don't demand XML docs on every public member -->
+  </PropertyGroup>
+
+  <!-- TreatWarningsAsErrors policy: errors in CI and Release, warnings in local Debug. -->
+  <PropertyGroup Label="WarningsPolicy" Condition="'$(CI)' == 'true' or '$(Configuration)' == 'Release'">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <MSBuildTreatWarningsAsErrors>true</MSBuildTreatWarningsAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Label="WarningsPolicyLocal" Condition="'$(CI)' != 'true'">
+    <!-- A new CVE shouldn't block a local Release build; CI still fails on it. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+  </PropertyGroup>
+
+  <PropertyGroup Label="NuGet">
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>               <!-- include transitive packages -->
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(CI)' == 'true'">true</RestoreLockedMode>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Build">
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <DebugType>portable</DebugType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages> <!-- add languages you actually ship -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" />
+  </ItemGroup>
+</Project>

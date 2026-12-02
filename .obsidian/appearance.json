@@ -1,0 +1,17 @@
+{
+  "showRibbon": true,
+  "cssTheme": "Nebula",
+  "theme": "obsidian",
+  "enabledCssSnippets": [
+    "all-in-one",
+    "graph-galaxy",
+    "graph-solar-system",
+    "home-galaxy",
+    "notes-galaxy",
+    "sidebar-galaxy",
+    "right-sidebar-galaxy",
+    "tabs-galaxy",
+    "status-bar-galaxy",
+    "newtab-galaxy"
+  ]
+}

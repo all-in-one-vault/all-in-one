@@ -1,0 +1,23 @@
+@page "/"
+@using IssueBoard.Data
+@inject IssueService Issues
+
+@* Static server-side rendering: no circuit, fast first paint, good for dashboards and SEO. *@
+<PageTitle>Issue Board</PageTitle>
+<h1>Issue Board</h1>
+
+@if (counts is not null)
+{
+    <ul class="counts">
+        @foreach (var (status, n) in counts)
+        {
+            <li><strong>@n</strong> @status</li>
+        }
+    </ul>
+}
+<p><a href="issues">Open the board</a></p>
+
+@code {
+    private Dictionary<IssueStatus, int>? counts;
+    protected override async Task OnInitializedAsync() => counts = await Issues.CountsAsync();
+}

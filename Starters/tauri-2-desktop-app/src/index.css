@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-white text-slate-900 antialiased select-none dark:bg-neutral-900 dark:text-neutral-100;
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  }
+  input,
+  textarea {
+    @apply select-text;
+  }
+}

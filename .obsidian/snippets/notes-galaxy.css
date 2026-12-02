@@ -1,0 +1,249 @@
+/* Notes Galaxy: gives every note the same space look as Home and the graph.
+   Each section note has `cssclasses: [sec-…]` in its properties, which sets its accent colour
+   to match that section's colour in the graph and on Home. Notes without one use violet.
+   Works in Reading view and Live Preview. Turn on/off in Settings → Appearance → CSS snippets. */
+
+/* ---------- Section colours (same rainbow as the graph) ---------- */
+.markdown-preview-view, .markdown-source-view {
+  --sec: #a78bfa;
+  --sec-2: #22d3ee;
+  --sec-name: "ALL-IN-ONE";
+}
+.sec-roblox    { --sec: #fa4270 !important; --sec-2: #fa7042 !important; --sec-name: "🧱  ROBLOX DEVELOPMENT"; }
+.sec-psych     { --sec: #fa7042 !important; --sec-2: #facc42 !important; --sec-name: "🧠  PLAYER & USER PSYCHOLOGY"; }
+.sec-uidesign  { --sec: #facc42 !important; --sec-2: #fa7042 !important; --sec-name: "🎨  UI DESIGN"; }
+.sec-uiref     { --sec: #ccfa42 !important; --sec-2: #facc42 !important; --sec-name: "🖼️  UI REFERENCES"; }
+.sec-tools     { --sec: #70fa42 !important; --sec-2: #ccfa42 !important; --sec-name: "🧰  TOOLS & ASSETS"; }
+.sec-appdev    { --sec: #42fa70 !important; --sec-2: #42facc !important; --sec-name: "📱  APP DEVELOPMENT"; }
+.sec-gaming    { --sec: #42facc !important; --sec-2: #42ccfa !important; --sec-name: "🎮  GAMING UTILITY APPS"; }
+.sec-desktop   { --sec: #42ccfa !important; --sec-2: #4270fa !important; --sec-name: "🖥️  DESKTOP APP ENGINEERING"; }
+.sec-security  { --sec: #4270fa !important; --sec-2: #7042fa !important; --sec-name: "🔐  SECURITY APPS"; }
+.sec-teardowns { --sec: #7042fa !important; --sec-2: #cc42fa !important; --sec-name: "🔬  APP TEARDOWNS"; }
+.sec-selling   { --sec: #cc42fa !important; --sec-2: #fa4270 !important; --sec-name: "💰  SELLING APPS"; }
+
+.sec-architecture { --sec: #ff9ecd !important; --sec-2: #d6a8ff !important; --sec-name: "🏛️  SOFTWARE ARCHITECTURE"; }
+.sec-languages    { --sec: #9ef0ff !important; --sec-2: #8fa8ff !important; --sec-name: "⌨️  LANGUAGES & TOOLING"; }
+.sec-testing      { --sec: #b7ff9e !important; --sec-2: #5cffb0 !important; --sec-name: "🧪  TESTING & QUALITY"; }
+.sec-ai           { --sec: #ffd36e !important; --sec-2: #ff9ecd !important; --sec-name: "🤖  AI-POWERED APPS"; }
+.sec-backend      { --sec: #8fa8ff !important; --sec-2: #9ef0ff !important; --sec-name: "🗄️  BACKEND & DATA"; }
+.sec-gamedev      { --sec: #ff8a5c !important; --sec-2: #ffd36e !important; --sec-name: "🕹️  GAME ENGINES & GAMEDEV"; }
+.sec-product      { --sec: #d6a8ff !important; --sec-2: #ff9ecd !important; --sec-name: "🧭  PRODUCT & PROCESS"; }
+.sec-apptypes     { --sec: #5cffb0 !important; --sec-2: #9ef0ff !important; --sec-name: "🧩  APP TYPES PLAYBOOK"; }
+.sec-webdev       { --sec: #ff5ce1 !important; --sec-2: #9ef0ff !important; --sec-name: "🌐  WEB DEVELOPMENT"; }
+.sec-buildkit     { --sec: #fff1a8 !important; --sec-2: #ff9ecd !important; --sec-name: "🛠️  AI BUILD KIT"; }
+.sec-reflib       { --sec: #ffa8a8 !important; --sec-2: #fff1a8 !important; --sec-name: "📚  REFERENCE LIBRARY"; }
+
+/* Feed the accent into Obsidian's own variables (works in both views) */
+.theme-dark .markdown-preview-view:not(.home),
+.theme-dark .markdown-source-view:not(.home) {
+  --h2-color: #ffffff;
+  --h3-color: color-mix(in srgb, var(--sec) 75%, #ffffff);
+  --h4-color: color-mix(in srgb, var(--sec) 55%, #ffffff);
+  --list-marker-color: var(--sec);
+  --list-marker-color-hover: #ffffff;
+  --checkbox-color: var(--sec);
+  --checkbox-border-color: color-mix(in srgb, var(--sec) 60%, transparent);
+  --blockquote-border-color: var(--sec);
+  --hr-color: color-mix(in srgb, var(--sec) 45%, transparent);
+  --text-highlight-bg: color-mix(in srgb, var(--sec) 30%, transparent);
+  --code-background: rgba(10, 8, 30, 0.7);
+  --table-border-color: color-mix(in srgb, var(--sec) 22%, transparent);
+  --table-header-background: color-mix(in srgb, var(--sec) 16%, rgba(14, 11, 36, 0.9));
+  --table-row-alt-background: rgba(255, 255, 255, 0.018);
+  --table-row-background-hover: color-mix(in srgb, var(--sec) 9%, transparent);
+  --tag-background: color-mix(in srgb, var(--sec) 14%, transparent);
+  --tag-color: color-mix(in srgb, var(--sec) 80%, #ffffff);
+  --tag-border-width: 1px;
+  --tag-border-color: color-mix(in srgb, var(--sec) 40%, transparent);
+}
+
+/* Hide the technical cssclasses row in Properties */
+.metadata-property[data-property-key="cssclasses"] { display: none; }
+
+/* Wider pages so tables breathe */
+.markdown-preview-view:not(.home),
+.markdown-source-view.mod-cm6:not(.home) { --file-line-width: 860px; }
+
+/* ---------- Space backdrop, tinted with the section colour ---------- */
+.theme-dark .markdown-preview-view:not(.home),
+.theme-dark .markdown-source-view:not(.home) .cm-scroller {
+  background:
+    radial-gradient(ellipse 60% 520px at 85% 0px, color-mix(in srgb, var(--sec) 26%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 420px at 5% 0px, color-mix(in srgb, var(--sec-2) 14%, transparent), transparent 70%),
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.7) 50%, transparent 51%) 0 0 / 380px 380px,
+    radial-gradient(1px 1px at 62% 74%, rgba(233,226,255,.6) 50%, transparent 51%) 0 0 / 380px 380px,
+    radial-gradient(1.3px 1.3px at 86% 38%, rgba(255,255,255,.6) 50%, transparent 51%) 0 0 / 380px 380px,
+    #07060f;
+  background-attachment: local;
+}
+
+/* ---------- Title with a section kicker ---------- */
+.markdown-preview-view:not(.home) .inline-title,
+.markdown-source-view:not(.home) .inline-title {
+  position: relative;
+  padding-top: 26px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  background: linear-gradient(90deg, #ffffff 0%, color-mix(in srgb, var(--sec) 70%, #ffffff) 55%, var(--sec-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--sec) 35%, transparent));
+}
+.markdown-preview-view:not(.home) .inline-title::before,
+.markdown-source-view:not(.home) .inline-title::before {
+  content: var(--sec-name);
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  -webkit-text-fill-color: var(--sec);
+  color: var(--sec);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--sec) 70%, transparent);
+}
+
+/* ---------- Properties as a glass card ---------- */
+.markdown-preview-view:not(.home) .metadata-container,
+.markdown-source-view:not(.home) .metadata-container {
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(14, 11, 36, 0.6);
+  border: 1px solid color-mix(in srgb, var(--sec) 25%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--sec) 8%, transparent);
+}
+
+/* ---------- Headings ---------- */
+.markdown-rendered:not(.home) h1,
+.markdown-source-view:not(.home) .HyperMD-header-1 .cm-header-1 {
+  background: linear-gradient(90deg, #ffffff, color-mix(in srgb, var(--sec) 70%, #ffffff));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.markdown-rendered:not(.home) h2 {
+  position: relative;
+  padding: 6px 0 8px 16px;
+  margin-top: 1.8em;
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, color-mix(in srgb, var(--sec) 60%, transparent), transparent 80%) 1;
+}
+.markdown-rendered:not(.home) h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 10px;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--sec), var(--sec-2));
+  box-shadow: 0 0 12px var(--sec);
+}
+.markdown-source-view:not(.home) .HyperMD-header-2 {
+  border-left: 4px solid var(--sec);
+  padding-left: 12px !important;
+  box-shadow: -8px 0 14px -10px var(--sec);
+}
+.markdown-rendered:not(.home) h3,
+.markdown-source-view:not(.home) .cm-header-3 {
+  text-shadow: 0 0 12px color-mix(in srgb, var(--sec) 35%, transparent);
+}
+
+/* ---------- Links ---------- */
+.markdown-preview-view:not(.home) .internal-link,
+.markdown-source-view:not(.home) .cm-hmd-internal-link {
+  text-decoration-color: color-mix(in srgb, var(--sec) 50%, transparent);
+  text-underline-offset: 3px;
+}
+.markdown-preview-view:not(.home) .internal-link:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px var(--sec);
+}
+
+/* ---------- Tables as glass panels ---------- */
+.markdown-rendered:not(.home) table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--sec) 28%, transparent);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--sec) 10%, transparent);
+  background: rgba(10, 8, 28, 0.55);
+}
+.markdown-rendered:not(.home) th {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78em;
+  color: color-mix(in srgb, var(--sec) 70%, #ffffff);
+  border-bottom: 1px solid color-mix(in srgb, var(--sec) 45%, transparent) !important;
+}
+.markdown-rendered:not(.home) td,
+.markdown-rendered:not(.home) th { border-left: none !important; border-right: none !important; }
+
+/* ---------- Callouts, quotes and code ---------- */
+.markdown-preview-view:not(.home) .callout,
+.markdown-source-view:not(.home) .callout {
+  border-radius: 14px;
+  background: color-mix(in srgb, rgb(var(--callout-color)) 9%, rgba(12, 10, 30, 0.75));
+  border: 1px solid color-mix(in srgb, rgb(var(--callout-color)) 35%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, rgb(var(--callout-color)) 14%, transparent);
+}
+.markdown-rendered:not(.home) blockquote {
+  border-radius: 0 12px 12px 0;
+  background: color-mix(in srgb, var(--sec) 7%, transparent);
+  box-shadow: -6px 0 16px -12px var(--sec);
+}
+.markdown-rendered:not(.home) pre,
+.markdown-source-view:not(.home) .HyperMD-codeblock {
+  border: 1px solid color-mix(in srgb, var(--sec) 20%, transparent);
+}
+.markdown-rendered:not(.home) pre { border-radius: 12px; box-shadow: 0 0 20px rgba(0, 0, 0, 0.35); }
+.markdown-rendered:not(.home) :not(pre) > code,
+.markdown-source-view:not(.home) .cm-inline-code {
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+  color: color-mix(in srgb, var(--sec) 65%, #ffffff);
+  background: color-mix(in srgb, var(--sec) 10%, rgba(10, 8, 30, 0.8));
+  border: 1px solid color-mix(in srgb, var(--sec) 22%, transparent);
+}
+
+/* ---------- Divider ---------- */
+.markdown-rendered:not(.home) hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sec), var(--sec-2), transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--sec) 60%, transparent);
+}
+
+/* ---------- Images (UI references etc.) ---------- */
+.markdown-preview-view:not(.home) .internal-embed.image-embed img,
+.markdown-source-view:not(.home) .internal-embed.image-embed img,
+.markdown-rendered:not(.home) img:not(.emoji) {
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--sec) 30%, transparent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 24px color-mix(in srgb, var(--sec) 12%, transparent);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.markdown-preview-view:not(.home) .internal-embed.image-embed img:hover,
+.markdown-rendered:not(.home) img:not(.emoji):hover {
+  transform: scale(1.015);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), 0 0 34px color-mix(in srgb, var(--sec) 35%, transparent);
+}
+
+/* ---------- Tags as glowing pills ---------- */
+.markdown-rendered:not(.home) a.tag,
+.markdown-source-view:not(.home) .cm-hashtag,
+.metadata-container .multi-select-pill {
+  border-radius: 999px;
+}
+
+/* ---------- Bold text gets a hint of the section colour ---------- */
+.markdown-rendered:not(.home) strong,
+.markdown-source-view:not(.home) .cm-strong {
+  color: color-mix(in srgb, var(--sec) 22%, #ffffff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown-rendered img { transition: none; }
+}

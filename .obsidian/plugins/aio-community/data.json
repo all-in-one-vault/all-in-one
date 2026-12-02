@@ -1,0 +1,7 @@
+{
+  "discordInvite": "YOUR_DISCORD_INVITE_LINK",
+  "showOnGraph": true,
+  "showOnNewTab": true,
+  "showFeedbackButton": true,
+  "feedbackChannel": "#vault-feedback"
+}

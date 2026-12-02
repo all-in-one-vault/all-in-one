@@ -1,0 +1,246 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": -260,
+   "width": 1790,
+   "height": 150,
+   "color": "6",
+   "text": "# \ud83c\udf10 Website (landing page, portfolio, blog, docs)\nRead the cards in arrow order, then the side panel. Open any card to read the note.\nStart every build with [[AI Reference Guide]] \u2192 *Every build (read first)*."
+  },
+  {
+   "id": "m0",
+   "type": "file",
+   "file": "Notes/Web Development/Web Development MOC.md",
+   "x": 0,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m1",
+   "type": "file",
+   "file": "Notes/Web Development/Choosing a Web Stack in 2026.md",
+   "x": 470,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m2",
+   "type": "file",
+   "file": "Notes/Web Development/Modern HTML and CSS Features.md",
+   "x": 940,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m3",
+   "type": "file",
+   "file": "Notes/Web Development/Tailwind CSS v4 and Component Libraries.md",
+   "x": 1410,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m4",
+   "type": "file",
+   "file": "Notes/Web Development/Animation and Cool Effects on the Web.md",
+   "x": 1410,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m5",
+   "type": "file",
+   "file": "Notes/Web Development/SEO and Metadata.md",
+   "x": 940,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m6",
+   "type": "file",
+   "file": "Notes/Web Development/Web Performance and Core Web Vitals.md",
+   "x": 470,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m7",
+   "type": "file",
+   "file": "Notes/Web Development/Web Accessibility WCAG 2.2 AA.md",
+   "x": 0,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m8",
+   "type": "file",
+   "file": "Notes/Web Development/Web Analytics, Privacy and Cookie Consent.md",
+   "x": 0,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m9",
+   "type": "file",
+   "file": "Notes/Web Development/Hosting and Deploying Websites.md",
+   "x": 470,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "extras",
+   "type": "group",
+   "x": 1910,
+   "y": -60,
+   "width": 730,
+   "height": 1020,
+   "label": "Also useful"
+  },
+  {
+   "id": "x0",
+   "type": "file",
+   "file": "Notes/Web Development/Build a Website Start to Finish.md",
+   "x": 1940,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "x1",
+   "type": "file",
+   "file": "Notes/Web Development/Landing Pages That Sell an App.md",
+   "x": 2290,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "x2",
+   "type": "file",
+   "file": "Notes/UI References/Sleek Landing Page and Marketing Site References.md",
+   "x": 1940,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#ccfa42"
+  },
+  {
+   "id": "x3",
+   "type": "file",
+   "file": "Notes/UI References/Web and SaaS UI References.md",
+   "x": 2290,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#ccfa42"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "m0",
+   "fromSide": "right",
+   "toNode": "m1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "2"
+  },
+  {
+   "id": "e2",
+   "fromNode": "m1",
+   "fromSide": "right",
+   "toNode": "m2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e3",
+   "fromNode": "m2",
+   "fromSide": "right",
+   "toNode": "m3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e4",
+   "fromNode": "m3",
+   "fromSide": "bottom",
+   "toNode": "m4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e5",
+   "fromNode": "m4",
+   "fromSide": "left",
+   "toNode": "m5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e6",
+   "fromNode": "m5",
+   "fromSide": "left",
+   "toNode": "m6",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e7",
+   "fromNode": "m6",
+   "fromSide": "left",
+   "toNode": "m7",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e8",
+   "fromNode": "m7",
+   "fromSide": "bottom",
+   "toNode": "m8",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e9",
+   "fromNode": "m8",
+   "fromSide": "right",
+   "toNode": "m9",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <OutputType>Exe</OutputType>                     <!-- xUnit v3 test projects are executables -->
+    <!-- Keep GenerateDocumentationFile on (inherited): IDE0005 is a warning, and with docs off the build fails
+         with "EnableGenerateDocumentationFile". CS1591 is already suppressed at the root. -->
+    <!-- Test naming like Method_State_Result is fine; relax a few rules -->
+    <NoWarn>$(NoWarn);CA1707;CA1515;CA2007</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- MTP runner: not needed with xunit.v3 4.0.3 + the global.json "test" entry (tests ran without it,
+         2026-11-28); harmless to state -->
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <!-- Only if you also need VSTest-based tools (old IDEs, some coverage tools):
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.runner.visualstudio" /> -->
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

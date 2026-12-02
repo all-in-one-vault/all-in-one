@@ -1,0 +1,11 @@
+/* All-in-One vault extras: space dashboard look on top of the Nebula theme.
+   Turn on/off in Settings → Appearance → CSS snippets. */
+
+/* Home dashboard styling lives in home-galaxy.css */
+
+/* ---------- Glowing links everywhere (subtle) ---------- */
+.theme-dark .internal-link:hover {
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.55);
+}
+
+/* Folder colours now live in sidebar-galaxy.css */

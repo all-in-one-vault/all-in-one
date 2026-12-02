@@ -1,0 +1,74 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{json,yml,yaml,xml,csproj,props,targets,slnx,xaml,axaml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+# ---- Style that the build enforces (EnforceCodeStyleInBuild) ----
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_diagnostic.IDE0161.severity = warning          # file-scoped namespace
+dotnet_diagnostic.IDE0005.severity = warning          # unused using (needs GenerateDocumentationFile)
+dotnet_diagnostic.IDE0011.severity = suggestion       # braces
+csharp_prefer_braces = when_multiline:suggestion
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
+dotnet_diagnostic.IDE0040.severity = warning
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_prefer_primary_constructors = true:suggestion
+dotnet_style_prefer_collection_expression = when_types_loosely_match:suggestion
+csharp_using_directive_placement = outside_namespace:warning
+dotnet_sort_system_directives_first = true
+
+# ---- Naming: _camelCase private fields, PascalCase everything public ----
+dotnet_naming_rule.private_fields_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_underscore.style = underscore_camel
+dotnet_naming_rule.private_fields_underscore.severity = warning
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.underscore_camel.capitalization = camel_case
+dotnet_naming_style.underscore_camel.required_prefix = _
+
+dotnet_naming_rule.async_methods_end_in_async.symbols = async_methods
+dotnet_naming_rule.async_methods_end_in_async.style = ends_in_async
+dotnet_naming_rule.async_methods_end_in_async.severity = suggestion
+dotnet_naming_symbols.async_methods.applicable_kinds = method
+dotnet_naming_symbols.async_methods.required_modifiers = async
+dotnet_naming_style.ends_in_async.capitalization = pascal_case
+dotnet_naming_style.ends_in_async.required_suffix = Async
+
+# ---- Correctness rules worth an error ----
+dotnet_diagnostic.CA2000.severity = warning           # dispose objects before losing scope
+dotnet_diagnostic.CA2016.severity = warning           # forward the CancellationToken
+dotnet_diagnostic.CA1849.severity = warning           # don't call sync methods in async code
+dotnet_diagnostic.CA2012.severity = error             # use ValueTask correctly
+dotnet_diagnostic.CA1416.severity = error             # platform compatibility (Windows-only API on net10.0)
+dotnet_diagnostic.CA5394.severity = warning           # insecure Random for security work
+dotnet_diagnostic.CS8602.severity = error             # possible null dereference
+dotnet_diagnostic.CS8618.severity = error             # non-nullable member not initialised
+dotnet_diagnostic.CS4014.severity = error             # un-awaited task
+dotnet_diagnostic.RS0030.severity = error             # banned API used (BannedSymbols.txt)
+
+# ---- Noise we turn down ----
+dotnet_diagnostic.CA1848.severity = suggestion        # LoggerMessage delegates: nice for hot paths only
+dotnet_diagnostic.CA1303.severity = none              # localise via resx, not this rule
+dotnet_diagnostic.CA1515.severity = suggestion        # "make public types internal" in apps
+dotnet_diagnostic.CA2007.severity = none              # ConfigureAwait: set to warning in libraries only
+dotnet_diagnostic.MA0004.severity = none              # Meziantou's ConfigureAwait rule, same reason
+dotnet_diagnostic.MA0048.severity = suggestion        # file name must match type name
+
+[**/Migrations/*.cs]
+generated_code = true                                 # EF Core migrations: no analyzers
+
+[*.{g,designer}.cs]
+generated_code = true

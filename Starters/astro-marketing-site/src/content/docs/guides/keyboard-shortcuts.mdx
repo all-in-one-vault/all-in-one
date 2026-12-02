@@ -1,0 +1,27 @@
+---
+title: Keyboard shortcuts
+description: Every shortcut in MyApp and how to change them.
+section: Guides
+order: 10
+---
+
+export const shortcuts = [
+  ["Ctrl+Shift+Space", "Open MyApp"],
+  ["Esc", "Hide"],
+  ["Ctrl+,", "Settings"],
+];
+
+## Default shortcuts
+
+<table>
+  <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+  <tbody>
+    {shortcuts.map(([keys, action]) => (
+      <tr><td><kbd>{keys}</kbd></td><td>{action}</td></tr>
+    ))}
+  </tbody>
+</table>
+
+## Change a shortcut
+
+Open **Settings → Shortcuts** and press the new combination.

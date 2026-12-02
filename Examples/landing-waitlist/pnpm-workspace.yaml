@@ -1,0 +1,12 @@
+# pnpm 11+ blocks dependency install scripts unless allowed (`pnpm approve-builds` writes this).
+allowBuilds:
+  esbuild: true
+  sharp: true
+  "@tailwindcss/oxide": true
+minimumReleaseAgeExclude:
+  - "@astrojs/internal-helpers@0.13.3"
+  - "@astrojs/node@11.1.15"
+  - "@astrojs/runtime@0.1.3"
+  - "@astrojs/vite-plugin-astro@0.1.4"
+  - astro@7.4.14
+  - playwright-core@1.65.2

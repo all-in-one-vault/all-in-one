@@ -1,0 +1,276 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": -260,
+   "width": 1790,
+   "height": 150,
+   "color": "6",
+   "text": "# \ud83c\udfae Gaming utility (FPS counter, overlay, crosshair, display colour, per-game profiles)\nRead the cards in arrow order, then the side panel. Open any card to read the note.\nStart every build with [[AI Reference Guide]] \u2192 *Every build (read first)*."
+  },
+  {
+   "id": "m0",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/Gaming Utility Apps MOC.md",
+   "x": 0,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#42facc"
+  },
+  {
+   "id": "m1",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/Display Colour and Vibrance APIs.md",
+   "x": 470,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#42facc"
+  },
+  {
+   "id": "m2",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/GPU Vendor Wrapper Design.md",
+   "x": 940,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#42facc"
+  },
+  {
+   "id": "m3",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/Game Detection and Per-Game Profiles.md",
+   "x": 1410,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#42facc"
+  },
+  {
+   "id": "m4",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/Per-Game Profile Data Model and UI.md",
+   "x": 1410,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#42facc"
+  },
+  {
+   "id": "m5",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/HDR, Monitors and Multi-Monitor.md",
+   "x": 940,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#42facc"
+  },
+  {
+   "id": "m6",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/DDC-CI Monitor Control from CSharp.md",
+   "x": 470,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#42facc"
+  },
+  {
+   "id": "m7",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/FPS Counter and Frametime Capture with PresentMon.md",
+   "x": 0,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#42facc"
+  },
+  {
+   "id": "m8",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/Overlays, FPS Counters and Anti-Cheat Safety.md",
+   "x": 0,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#42facc"
+  },
+  {
+   "id": "m9",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/Anti-Cheat Compatibility Checklist.md",
+   "x": 470,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#42facc"
+  },
+  {
+   "id": "extras",
+   "type": "group",
+   "x": 1910,
+   "y": -60,
+   "width": 730,
+   "height": 1020,
+   "label": "Also useful"
+  },
+  {
+   "id": "x0",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/Project Walkthrough - Gaming Tray Utility.md",
+   "x": 1940,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#42facc"
+  },
+  {
+   "id": "x1",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/Gaming Utility Teardowns.md",
+   "x": 2290,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#42facc"
+  },
+  {
+   "id": "x2",
+   "type": "file",
+   "file": "Notes/App Teardowns/Peripheral and Hardware Suite Teardowns.md",
+   "x": 1940,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#7042fa"
+  },
+  {
+   "id": "x3",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/GPU Telemetry - Temps, Clocks and Power.md",
+   "x": 2290,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#42facc"
+  },
+  {
+   "id": "x4",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/Xbox Game Bar Widget Build Guide.md",
+   "x": 1940,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#42facc"
+  },
+  {
+   "id": "x5",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/Linux and Steam Deck Display and Colour Control.md",
+   "x": 2290,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#42facc"
+  },
+  {
+   "id": "x6",
+   "type": "file",
+   "file": "Notes/Gaming Utility Apps/Store Listing and Screenshots for a Gaming Utility.md",
+   "x": 1940,
+   "y": 360,
+   "width": 320,
+   "height": 96,
+   "color": "#42facc"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "m0",
+   "fromSide": "right",
+   "toNode": "m1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "2"
+  },
+  {
+   "id": "e2",
+   "fromNode": "m1",
+   "fromSide": "right",
+   "toNode": "m2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e3",
+   "fromNode": "m2",
+   "fromSide": "right",
+   "toNode": "m3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e4",
+   "fromNode": "m3",
+   "fromSide": "bottom",
+   "toNode": "m4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e5",
+   "fromNode": "m4",
+   "fromSide": "left",
+   "toNode": "m5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e6",
+   "fromNode": "m5",
+   "fromSide": "left",
+   "toNode": "m6",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e7",
+   "fromNode": "m6",
+   "fromSide": "left",
+   "toNode": "m7",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e8",
+   "fromNode": "m7",
+   "fromSide": "bottom",
+   "toNode": "m8",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e9",
+   "fromNode": "m8",
+   "fromSide": "right",
+   "toNode": "m9",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  }
+ ]
+}

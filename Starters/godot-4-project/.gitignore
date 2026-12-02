@@ -1,0 +1,9 @@
+# Godot cache, import data and export credentials (keystore passwords live here)
+.godot/
+
+# Exports
+build/
+
+# OS
+.DS_Store
+Thumbs.db

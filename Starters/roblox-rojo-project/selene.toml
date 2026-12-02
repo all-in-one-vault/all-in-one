@@ -1,0 +1,6 @@
+std = "roblox"
+
+[lints]
+# Luau type casts and generalised iteration are fine; keep the rest strict.
+shadowing = "warn"
+unused_variable = "warn"

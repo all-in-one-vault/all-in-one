@@ -1,0 +1,101 @@
+@import "tailwindcss";
+/* Dark mode follows the OS, with a manual override stored in localStorage (data-theme on <html>). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Tokens from "What Makes a UI Feel Sleek": neutrals + one accent, 3 radii, 3 durations. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --color-canvas: #fafafa;
+  --color-panel: #ffffff;
+  --color-subtle: #f4f4f5;
+  --color-line: #e4e4e7;
+  --color-line-strong: #d4d4d8;
+  --color-ink: #18181b;
+  --color-ink-2: #3f3f46;
+  --color-muted: #71717a;
+  --color-accent: #5e6ad2;
+  --color-accent-fg: #ffffff;
+  --color-ok: #15803d;
+  --color-danger: #b91c1c;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 20px;
+  --shadow-pop: 0 8px 24px -4px rgb(0 0 0 / 0.12), 0 0 0 1px rgb(0 0 0 / 0.06);
+  --ease-snappy: cubic-bezier(0, 0, 0, 1);
+}
+
+[data-theme="dark"] {
+  --color-canvas: #0a0a0a;
+  --color-panel: #141414;
+  --color-subtle: #1c1c1c;
+  --color-line: #262626;
+  --color-line-strong: #333333;
+  --color-ink: #ededed;
+  --color-ink-2: #a1a1a1;
+  --color-muted: #8f8f8f;
+  --color-accent: #7c86ff;
+  --color-accent-fg: #0a0a0a;
+  --color-ok: #4ade80;
+  --color-danger: #f87171;
+  --shadow-pop: 0 8px 24px -4px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  h1,
+  h2 {
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-control bg-accent px-5 text-sm font-semibold text-accent-fg transition duration-150 ease-snappy hover:brightness-110 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-60;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(0 0 0 / 0.2);
+  }
+  .card {
+    @apply rounded-card border border-line bg-panel;
+  }
+  .glass {
+    background: color-mix(in srgb, var(--color-canvas) 72%, transparent);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    .glass {
+      background: var(--color-canvas);
+    }
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--color-canvas);
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

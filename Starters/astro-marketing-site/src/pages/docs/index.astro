@@ -1,0 +1,8 @@
+---
+import { getCollection } from "astro:content";
+
+const docs = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
+const first = docs[0];
+if (!first) throw new Error("Add at least one page to src/content/docs");
+return Astro.redirect(`/docs/${first.id}`);
+---

@@ -1,0 +1,22 @@
+{
+  "@@locale": "en",
+  "appTitle": "My App",
+  "postsTitle": "Posts",
+  "settingsTitle": "Settings",
+  "newPost": "New post",
+  "saving": "Saving…",
+  "saveFailed": "Could not save the post.",
+  "loadFailed": "Could not load posts.",
+  "tryAgain": "Try again",
+  "notFound": "That page doesn't exist.",
+  "signInTitle": "Sign in to see your posts.",
+  "continueDemo": "Continue (demo)",
+  "signOut": "Sign out",
+  "postCount": "{count, plural, =0{No posts yet} =1{1 post} other{{count} posts}}",
+  "@postCount": {
+    "description": "Number of posts in the list",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
+}

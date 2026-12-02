@@ -1,0 +1,109 @@
+/* Graph Galaxy v2: turns the graph view into a living star map.
+   - Section colours come from the graph's colour groups (a rainbow sweep, set in graph.json).
+   - The "All-in-One Rainbow Threads" plugin tints every link with its section colour.
+   - Images show as gold stardust, tags as magenta, hubs as white stars.
+   Turn on/off in Settings → Appearance → CSS snippets (graph-galaxy). */
+
+/* ---------- Graph colours (read by Obsidian's graph renderer) ---------- */
+.graph-view.color-fill            { color: #cfc8ff; }   /* notes outside any section: pale starlight */
+.graph-view.color-fill-focused    { color: #ffffff; }   /* hovered / active note */
+.graph-view.color-fill-highlight  { color: #fff3b0; }   /* neighbours of the hovered note: warm flare */
+.graph-view.color-fill-tag        { color: #ff5fd2; }   /* tag nodes: magenta */
+.graph-view.color-fill-attachment { color: #ffd27a; }   /* images: gold dust */
+.graph-view.color-fill-unresolved { color: #3b3360; }
+.graph-view.color-circle          { color: #9be7ff; }   /* ring around the focused note */
+.graph-view.color-line            { color: rgba(255, 255, 255, 0.42); } /* near-white so the rainbow tint shows true; the Rainbow Threads plugin fades hub and cross-section links */
+.graph-view.color-line-highlight  { color: #ffffff; }
+.graph-view.color-arrow           { color: #c4b5fd; }
+.graph-view.color-text            { color: #ece8ff; }
+
+/* ---------- Deep-space backdrop ---------- */
+/* (the global graph's backdrop now lives on its tab, in graph-solar-system.css, so the planets can sit behind it) */
+.workspace-leaf-content[data-type="graph"] .view-content { position: relative; overflow: hidden; }
+.workspace-leaf-content[data-type="localgraph"] .view-content {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 45% at 20% 28%, rgba(124, 58, 237, 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 42% at 80% 72%, rgba(236, 72, 153, 0.18), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 60% 8%, rgba(56, 189, 248, 0.16), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 8% 88%, rgba(45, 212, 191, 0.10), transparent 70%),
+    radial-gradient(ellipse at 50% 50%, #0e0b24 0%, #05040c 78%) !important;
+}
+
+/* Layer 1: slowly drifting nebula clouds */
+.workspace-leaf-content[data-type="graph"] .view-content::before,
+.workspace-leaf-content[data-type="localgraph"] .view-content::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 30% 22% at 32% 42%, rgba(168, 85, 247, 0.16), transparent 70%),
+    radial-gradient(ellipse 26% 20% at 66% 58%, rgba(34, 211, 238, 0.11), transparent 70%),
+    radial-gradient(ellipse 22% 16% at 48% 30%, rgba(244, 114, 182, 0.10), transparent 70%);
+  filter: blur(8px);
+  animation: aio-nebula-drift 50s ease-in-out infinite alternate;
+}
+@keyframes aio-nebula-drift {
+  from { transform: translate(0, 0) rotate(0deg) scale(1); }
+  to   { transform: translate(6%, -5%) rotate(14deg) scale(1.15); }
+}
+
+/* Layer 2: tiled star field (two sizes) that twinkles, plus a vignette */
+.workspace-leaf-content[data-type="graph"] .view-content::after,
+.workspace-leaf-content[data-type="localgraph"] .view-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 7% 13%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 19% 67%, #e9e2ff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 31% 29%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 43% 88%, #cfe0ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 52% 47%, #fff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 64% 9%, #ffd9f3 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 61%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 33%, #e9e2ff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 93% 79%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 3% 52%, #cfe0ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 26% 4%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 74%, #fff 50%, transparent 51%);
+  background-size: 380px 380px;
+  opacity: 0.6;
+  box-shadow: inset 0 0 180px 60px rgba(3, 2, 8, 0.9); /* vignette pulls the eye to the centre */
+  animation: aio-twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes aio-twinkle { to { opacity: 0.22; } }
+
+/* Keep the graph itself above the sky, with a soft glow on every node and thread */
+.workspace-leaf-content[data-type="graph"] .view-content canvas,
+.workspace-leaf-content[data-type="localgraph"] .view-content canvas {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.35)) drop-shadow(0 0 8px rgba(167, 139, 250, 0.35));
+}
+
+/* ---------- Glassy controls panel ---------- */
+.workspace-leaf-content[data-type="graph"] .graph-controls,
+.workspace-leaf-content[data-type="localgraph"] .graph-controls {
+  z-index: 2;
+  background: rgba(16, 12, 36, 0.72) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(167, 139, 250, 0.32) !important;
+  border-radius: 14px;
+  box-shadow: 0 0 24px rgba(124, 58, 237, 0.28);
+}
+.graph-controls .setting-item-name,
+.graph-controls .tree-item-inner { color: #d6ccff; }
+
+/* Accessibility: no motion if Windows asks for reduced animation */
+@media (prefers-reduced-motion: reduce) {
+  .workspace-leaf-content[data-type="graph"] .view-content::before,
+  .workspace-leaf-content[data-type="graph"] .view-content::after,
+  .workspace-leaf-content[data-type="localgraph"] .view-content::before,
+  .workspace-leaf-content[data-type="localgraph"] .view-content::after { animation: none; }
+}

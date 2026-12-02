@@ -1,0 +1,48 @@
+@using IssueBoard.Data
+@inject IssueService Issues
+
+@* Reusable form. No @rendermode here: it inherits the mode of the page that hosts it. *@
+<EditForm Model="form" OnValidSubmit="SaveAsync" FormName="new-issue" class="issue-form">
+    <DataAnnotationsValidator />
+    <label>
+        Title
+        <InputText @bind-Value="form.Title" id="title" />
+    </label>
+    <ValidationMessage For="() => form.Title" />
+    <label>
+        Details
+        <InputTextArea @bind-Value="form.Body" id="body" rows="3" />
+    </label>
+    <label>
+        Priority
+        <InputSelect @bind-Value="form.Priority" id="priority">
+            @foreach (var p in Enum.GetValues<IssuePriority>())
+            {
+                <option value="@p">@p</option>
+            }
+        </InputSelect>
+    </label>
+    <button type="submit" disabled="@saving">@(saving ? "Saving…" : "Add issue")</button>
+</EditForm>
+
+@code {
+    [Parameter] public EventCallback<Issue> OnCreated { get; set; }
+
+    private IssueForm form = new();
+    private bool saving;
+
+    private async Task SaveAsync()
+    {
+        saving = true;
+        try
+        {
+            var issue = await Issues.CreateAsync(form);
+            form = new IssueForm(); // clears the inputs
+            await OnCreated.InvokeAsync(issue);
+        }
+        finally
+        {
+            saving = false;
+        }
+    }
+}

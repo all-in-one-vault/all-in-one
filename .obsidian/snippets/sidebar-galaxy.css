@@ -1,0 +1,246 @@
+/* Sidebar Galaxy: space look for the left sidebar and file explorer.
+   Each section folder (and everything inside it) takes that section's colour — the same rainbow as
+   the graph, Home and the notes. Turn on/off in Settings → Appearance → CSS snippets (sidebar-galaxy). */
+
+/* ---------- Sidebar backdrop ---------- */
+.theme-dark .workspace-split.mod-left-split,
+.theme-dark .workspace-ribbon.mod-left {
+  background:
+    radial-gradient(ellipse 140% 40% at 0% 0%, rgba(124, 58, 237, 0.38), transparent 70%),
+    radial-gradient(ellipse 120% 30% at 100% 55%, rgba(236, 72, 153, 0.12), transparent 70%),
+    radial-gradient(ellipse 140% 35% at 100% 100%, rgba(34, 211, 238, 0.22), transparent 70%),
+    radial-gradient(1px 1px at 20% 15%, rgba(255,255,255,.6) 50%, transparent 51%) 0 0 / 220px 260px,
+    radial-gradient(1px 1px at 70% 60%, rgba(233,226,255,.5) 50%, transparent 51%) 0 0 / 220px 260px,
+    radial-gradient(1.3px 1.3px at 45% 85%, rgba(255,255,255,.45) 50%, transparent 51%) 0 0 / 220px 260px,
+    #06050f;
+}
+.theme-dark .workspace-split.mod-left-split .workspace-leaf,
+.theme-dark .workspace-split.mod-left-split .workspace-tabs,
+.theme-dark .workspace-split.mod-left-split .workspace-tab-container,
+.theme-dark .workspace-split.mod-left-split .workspace-tab-header-container-inner,
+.theme-dark .workspace-split.mod-left-split .view-content,
+.theme-dark .workspace-split.mod-left-split .workspace-leaf-content,
+.theme-dark .workspace-split.mod-left-split .workspace-tab-header-container,
+.theme-dark .workspace-split.mod-left-split .nav-header,
+.theme-dark .workspace-split.mod-left-split .nav-files-container,
+.theme-dark .workspace-split.mod-left-split .workspace-sidedock-vault-profile {
+  background: transparent !important;
+}
+/* glowing edge between sidebar and notes */
+.theme-dark .workspace-split.mod-left-split {
+  border-right: none;
+  box-shadow: inset -1px 0 0 rgba(167, 139, 250, 0.28), 6px 0 24px -12px rgba(124, 58, 237, 0.45);
+}
+
+/* ---------- Header buttons ---------- */
+.mod-left-split .nav-buttons-container .clickable-icon,
+.mod-left-split .workspace-tab-header .clickable-icon {
+  border-radius: 10px;
+  transition: background 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+.mod-left-split .nav-buttons-container .clickable-icon:hover,
+.mod-left-split .workspace-tab-header:hover .clickable-icon {
+  color: #67e8f9;
+  background: rgba(34, 211, 238, 0.10);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+}
+.mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: #c4b5fd;
+  filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.8));
+}
+
+/* ---------- Section colours (inherited by everything inside the folder) ---------- */
+.nav-files-container { --sec: #a78bfa; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes"])                              { --sec: #a78bfa; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Roblox Development"])           { --sec: #fa4270; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Player & User Psychology"])     { --sec: #fa7042; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/UI Design"])                    { --sec: #facc42; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/UI References"])                { --sec: #ccfa42; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Tools & Assets"])               { --sec: #70fa42; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/App Development"])              { --sec: #42fa70; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Gaming Utility Apps"])          { --sec: #42facc; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Desktop App Engineering"])      { --sec: #42ccfa; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Security Apps"])                { --sec: #4270fa; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/App Teardowns"])                { --sec: #7042fa; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Selling Apps"])                 { --sec: #cc42fa; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Software Architecture"]) { --sec: #ff9ecd; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Languages & Tooling"]) { --sec: #9ef0ff; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Testing & Quality"]) { --sec: #b7ff9e; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/AI-Powered Apps"]) { --sec: #ffd36e; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Backend & Data"]) { --sec: #8fa8ff; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Game Engines & Gamedev"]) { --sec: #ff8a5c; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Product & Process"]) { --sec: #d6a8ff; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/App Types Playbook"]) { --sec: #5cffb0; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Web Development"]) { --sec: #ff5ce1; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/AI Build Kit"]) { --sec: #fff1a8; }
+.nav-folder:has(> .nav-folder-title[data-path="Notes/Reference Library"]) { --sec: #ffa8a8; }
+.nav-folder:has(> .nav-folder-title[data-path="Projects"])                           { --sec: #5eead4; }
+.nav-folder:has(> .nav-folder-title[data-path="Inbox"])                              { --sec: #fbbf24; }
+.nav-folder:has(> .nav-folder-title[data-path="Daily"])                              { --sec: #34d399; }
+.nav-folder:has(> .nav-folder-title[data-path="Attachments"]),
+.nav-folder:has(> .nav-folder-title[data-path="Archive"])                            { --sec: #94a3b8; }
+
+/* ---------- Rows ---------- */
+.nav-files-container .nav-folder-title,
+.nav-files-container .nav-file-title {
+  border-radius: 9px;
+  transition: background 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+/* folder names glow in their section colour */
+.nav-files-container .nav-folder-title {
+  color: color-mix(in srgb, var(--sec) 80%, #ffffff);
+  font-weight: 600;
+}
+.nav-files-container .nav-folder-title .nav-folder-title-content {
+  text-shadow: 0 0 10px color-mix(in srgb, var(--sec) 35%, transparent);
+}
+.nav-files-container .nav-folder-collapse-indicator { color: var(--sec); opacity: 0.8; }
+/* note names stay readable, slightly tinted */
+.nav-files-container .nav-file-title { color: color-mix(in srgb, var(--sec) 12%, #cfcbe8); }
+
+/* hover: soft glow strip in the section colour */
+.nav-files-container .nav-folder-title:hover,
+.nav-files-container .nav-file-title:hover {
+  color: #ffffff;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--sec) 22%, transparent), transparent 85%) !important;
+  box-shadow: inset 2px 0 0 var(--sec);
+}
+
+/* the note that's open: glowing pill */
+.nav-files-container .nav-file-title.is-active,
+.nav-files-container .tree-item-self.is-active {
+  color: #ffffff !important;
+  font-weight: 600;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--sec) 38%, transparent), color-mix(in srgb, var(--sec) 6%, transparent)) !important;
+  box-shadow: inset 3px 0 0 var(--sec), 0 0 16px color-mix(in srgb, var(--sec) 30%, transparent);
+}
+.nav-files-container .nav-file-title.is-active::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--sec);
+  box-shadow: 0 0 8px var(--sec);
+}
+
+/* indent guides in the section colour */
+.nav-files-container .nav-folder-children {
+  border-inline-start-color: color-mix(in srgb, var(--sec) 35%, transparent) !important;
+}
+.nav-files-container .tree-item-children {
+  --nav-indentation-guide-color: color-mix(in srgb, var(--sec) 35%, transparent);
+}
+
+/* Home and the hub stand out like bright stars */
+.nav-file-title[data-path="Home.md"],
+.nav-file-title[data-path="Notes/App Building Hub.md"] {
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- Vault name at the bottom: a glowing "mission badge" ---------- */
+body .workspace-split .workspace-sidedock-vault-profile {
+  padding: 8px 10px 10px !important;
+  border-top: 1px solid rgba(167, 139, 250, 0.22) !important;
+  background: linear-gradient(180deg, transparent, rgba(124, 58, 237, 0.12)) !important;
+}
+/* the clickable pill */
+body .workspace-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher {
+  position: relative;
+  overflow: hidden;
+  padding: 6px 12px 6px 8px !important;
+  border-radius: 999px !important;
+  background:
+    linear-gradient(rgba(14, 10, 36, 0.92), rgba(14, 10, 36, 0.92)) padding-box,
+    linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6, #a78bfa, #22d3ee) border-box !important;
+  background-size: 100% 100%, 300% 100% !important;
+  border: 1.5px solid transparent !important;
+  box-shadow: 0 0 16px rgba(124, 58, 237, 0.35), inset 0 0 12px rgba(34, 211, 238, 0.08) !important;
+  animation: aio-badge-border 8s linear infinite;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+@keyframes aio-badge-border { to { background-position: 0 0, 300% 0; } }
+body .workspace-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover,
+body .workspace-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher.has-active-menu {
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(167, 139, 250, 0.6), 0 0 40px rgba(34, 211, 238, 0.25), inset 0 0 14px rgba(34, 211, 238, 0.15) !important;
+}
+/* light sweep across the pill */
+body .workspace-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: aio-badge-sweep 6s ease-in-out infinite;
+}
+@keyframes aio-badge-sweep { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+
+/* the name: shimmering gradient text with a pulsing "online" star in front */
+body .workspace-split .workspace-sidedock-vault-profile .workspace-drawer-vault-name {
+  position: relative;
+  padding-left: 14px;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase;
+  font-size: 0.86em !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(90deg, #67e8f9, #c4b5fd, #f0abfc, #fde68a, #67e8f9);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: aio-badge-text 7s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.55));
+}
+@keyframes aio-badge-text { to { background-position: 300% 0; } }
+body .workspace-split .workspace-sidedock-vault-profile .workspace-drawer-vault-name::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #67e8f9;
+  -webkit-text-fill-color: initial;
+  box-shadow: 0 0 6px #22d3ee, 0 0 12px #22d3ee;
+  animation: aio-badge-pulse 2.4s ease-in-out infinite;
+}
+@keyframes aio-badge-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.7); } }
+
+/* the up/down chevron and the help/settings buttons */
+body .workspace-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher-icon {
+  color: #a78bfa !important;
+  filter: drop-shadow(0 0 4px rgba(167, 139, 250, 0.8));
+}
+body .workspace-split .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon {
+  border-radius: 50%;
+  color: #b9b3dd;
+  transition: color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+body .workspace-split .workspace-sidedock-vault-profile .workspace-drawer-vault-actions .clickable-icon:hover {
+  color: #67e8f9;
+  background: rgba(34, 211, 238, 0.12);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .workspace-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher,
+  body .workspace-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher::after,
+  body .workspace-split .workspace-sidedock-vault-profile .workspace-drawer-vault-name,
+  body .workspace-split .workspace-sidedock-vault-profile .workspace-drawer-vault-name::before { animation: none; }
+}
+
+/* ---------- Thin glowing scrollbar ---------- */
+.mod-left-split ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(167, 139, 250, 0.55), rgba(34, 211, 238, 0.45));
+  border-radius: 8px;
+}

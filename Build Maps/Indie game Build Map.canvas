@@ -1,0 +1,392 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": -260,
+   "width": 1790,
+   "height": 150,
+   "color": "6",
+   "text": "# \ud83d\udd79\ufe0f Indie game (Godot, Unity, Unreal)\nRead the cards in arrow order, then the side panel. Open any card to read the note.\nStart every build with [[AI Reference Guide]] \u2192 *Every build (read first)*."
+  },
+  {
+   "id": "m0",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Game Engine Picker.md",
+   "x": 0,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "m1",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Godot 4 Crash Course.md",
+   "x": 470,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "m2",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Unity 6 Crash Course.md",
+   "x": 940,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "m3",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Unreal Engine 5 Overview.md",
+   "x": 1410,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "m4",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Game Programming Patterns.md",
+   "x": 1410,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "m5",
+   "type": "file",
+   "file": "Notes/Software Architecture/Game Architecture - Loop, Systems and ECS.md",
+   "x": 940,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ff9ecd"
+  },
+  {
+   "id": "m6",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Game Maths Essentials.md",
+   "x": 470,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "m7",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Physics and Collision Basics.md",
+   "x": 0,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "m8",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Game AI - State Machines, Behaviour Trees, Utility AI and Pathfinding.md",
+   "x": 0,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "m9",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Save Systems and Settings Menus.md",
+   "x": 470,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "m10",
+   "type": "file",
+   "file": "Notes/UI Design/Game Feel and Juice.md",
+   "x": 940,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#facc42"
+  },
+  {
+   "id": "m11",
+   "type": "file",
+   "file": "Notes/UI Design/Game UI Types and HUD Design.md",
+   "x": 1410,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#facc42"
+  },
+  {
+   "id": "m12",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Publishing Indie Games.md",
+   "x": 1410,
+   "y": 1020,
+   "width": 380,
+   "height": 230,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "m13",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Marketing an Indie Game.md",
+   "x": 940,
+   "y": 1020,
+   "width": 380,
+   "height": 230,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "extras",
+   "type": "group",
+   "x": 1910,
+   "y": -60,
+   "width": 730,
+   "height": 1360,
+   "label": "Also useful"
+  },
+  {
+   "id": "x0",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Build a Small Game Start to Finish in Godot.md",
+   "x": 1940,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "x1",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Scope Control and Game Jams.md",
+   "x": 2290,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "x2",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Animation in Engines.md",
+   "x": 1940,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "x3",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Tilemaps and Level Design Workflow.md",
+   "x": 2290,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "x4",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Camera Systems.md",
+   "x": 1940,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "x5",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Dialogue and Narrative Tools.md",
+   "x": 2290,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "x6",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Game Testing and QA.md",
+   "x": 1940,
+   "y": 360,
+   "width": 320,
+   "height": 96,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "x7",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Orb Rush in Unity 6 and Unreal 5.md",
+   "x": 2290,
+   "y": 360,
+   "width": 320,
+   "height": 96,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "x8",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Monetisation for Premium PC Games.md",
+   "x": 1940,
+   "y": 480,
+   "width": 320,
+   "height": 96,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "x9",
+   "type": "file",
+   "file": "Notes/Game Engines & Gamedev/Console Porting Deep Dive.md",
+   "x": 2290,
+   "y": 480,
+   "width": 320,
+   "height": 96,
+   "color": "#ff8a5c"
+  },
+  {
+   "id": "x10",
+   "type": "file",
+   "file": "Notes/Backend & Data/Game Backends beyond Roblox.md",
+   "x": 1940,
+   "y": 600,
+   "width": 320,
+   "height": 96,
+   "color": "#8fa8ff"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "m0",
+   "fromSide": "right",
+   "toNode": "m1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "2"
+  },
+  {
+   "id": "e2",
+   "fromNode": "m1",
+   "fromSide": "right",
+   "toNode": "m2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e3",
+   "fromNode": "m2",
+   "fromSide": "right",
+   "toNode": "m3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e4",
+   "fromNode": "m3",
+   "fromSide": "bottom",
+   "toNode": "m4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e5",
+   "fromNode": "m4",
+   "fromSide": "left",
+   "toNode": "m5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e6",
+   "fromNode": "m5",
+   "fromSide": "left",
+   "toNode": "m6",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e7",
+   "fromNode": "m6",
+   "fromSide": "left",
+   "toNode": "m7",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e8",
+   "fromNode": "m7",
+   "fromSide": "bottom",
+   "toNode": "m8",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e9",
+   "fromNode": "m8",
+   "fromSide": "right",
+   "toNode": "m9",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e10",
+   "fromNode": "m9",
+   "fromSide": "right",
+   "toNode": "m10",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e11",
+   "fromNode": "m10",
+   "fromSide": "right",
+   "toNode": "m11",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e12",
+   "fromNode": "m11",
+   "fromSide": "bottom",
+   "toNode": "m12",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e13",
+   "fromNode": "m12",
+   "fromSide": "left",
+   "toNode": "m13",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+---
+import { SITE } from "@/consts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Privacy" description={`How ${SITE.name} handles your data.`}>
+  <article class="prose prose-slate mx-auto max-w-3xl px-6 py-16 dark:prose-invert">
+    <h1>Privacy</h1>
+    <p>Last updated: 2026-11-28.</p>
+    <p>This website uses cookie-free, aggregate analytics. No personal data is sold or shared for advertising.</p>
+    <p>The app runs locally. Purchases are handled by our payment provider, which acts as merchant of record.</p>
+    <p>Questions: privacy@example.com.</p>
+  </article>
+</BaseLayout>

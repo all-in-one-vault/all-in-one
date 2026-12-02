@@ -1,0 +1,5 @@
+{
+  "APP_ENV": "dev",
+  "API_URL": "https://jsonplaceholder.typicode.com",
+  "APP_NAME": "My App Dev"
+}

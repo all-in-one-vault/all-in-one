@@ -1,0 +1,15 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found" noindex>
+  <section class="mx-auto max-w-xl px-4 py-24 text-center sm:px-6">
+    <p class="text-sm font-semibold tabular-nums text-accent">404</p>
+    <h1 class="mt-2 text-3xl font-semibold">This page isn't here.</h1>
+    <p class="mt-4 text-muted">It may have moved, or the link has a typo.</p>
+    <div class="mt-8 flex justify-center gap-3">
+      <a href="/" class="btn-primary">Go to the home page</a>
+      <a href="/#faq" class="inline-flex h-11 items-center rounded-control border border-line px-5 text-sm font-semibold hover:bg-subtle">Read the FAQ</a>
+    </div>
+  </section>
+</BaseLayout>

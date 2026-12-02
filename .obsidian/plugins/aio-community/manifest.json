@@ -1,0 +1,9 @@
+{
+  "id": "aio-community",
+  "name": "All-in-One Community",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Shows a Join the Discord badge on the graph and new tabs, and a 'Suggest a fix' button on notes that opens the community Discord.",
+  "author": "All-in-One vault",
+  "isDesktopOnly": false
+}

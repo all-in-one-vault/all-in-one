@@ -1,0 +1,28 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# One version of each shared dependency for the whole repo.
+catalog:
+  "@biomejs/biome": ^2.6.9
+  "@types/node": ^24.0.0
+  "@types/react": ^19.3.3
+  "@types/react-dom": ^19.3.0
+  "@vitejs/plugin-react": ^6.3.0
+  "@tailwindcss/vite": ^4.3.5
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  tailwindcss: ^4.3.5
+  typescript: ^6.0.3
+  vite: ^8.4.0
+  vitest: ^5.1.2
+  zod: ^4.6.7
+
+# pnpm 11+ blocks dependency install scripts unless allowed (`pnpm approve-builds` writes this).
+allowBuilds:
+  esbuild: true
+
+# pnpm 11+ reads settings here, not from .npmrc (keep .npmrc for registry auth only).
+strictPeerDependencies: false
+autoInstallPeers: true
+linkWorkspacePackages: true

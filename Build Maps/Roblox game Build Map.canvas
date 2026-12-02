@@ -1,0 +1,393 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": -260,
+   "width": 1790,
+   "height": 150,
+   "color": "6",
+   "text": "# \ud83e\uddf1 Roblox game\nRead the cards in arrow order, then the side panel. Open any card to read the note.\nStart every build with [[AI Reference Guide]] \u2192 *Every build (read first)*."
+  },
+  {
+   "id": "m0",
+   "type": "file",
+   "file": "Notes/Roblox Development/Roblox Development MOC.md",
+   "x": 0,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#fa4270"
+  },
+  {
+   "id": "m1",
+   "type": "file",
+   "file": "Notes/Roblox Development/Client-Server Architecture and Remote Security.md",
+   "x": 470,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#fa4270"
+  },
+  {
+   "id": "m2",
+   "type": "file",
+   "file": "Notes/Roblox Development/Remotes and Networking Patterns.md",
+   "x": 940,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#fa4270"
+  },
+  {
+   "id": "m3",
+   "type": "file",
+   "file": "Notes/Roblox Development/Luau Strict Typing and the New Type Solver.md",
+   "x": 1410,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#fa4270"
+  },
+  {
+   "id": "m4",
+   "type": "file",
+   "file": "Notes/Roblox Development/DataStores, Session Locking and ProfileStore.md",
+   "x": 1410,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#fa4270"
+  },
+  {
+   "id": "m5",
+   "type": "file",
+   "file": "Notes/Roblox Development/Game Loop Build Walkthrough - Strict Server-Authoritative Simulator.md",
+   "x": 940,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#fa4270"
+  },
+  {
+   "id": "m6",
+   "type": "file",
+   "file": "Notes/Roblox Development/UI Development.md",
+   "x": 470,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#fa4270"
+  },
+  {
+   "id": "m7",
+   "type": "file",
+   "file": "Notes/UI References/Roblox UI References.md",
+   "x": 0,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ccfa42"
+  },
+  {
+   "id": "m8",
+   "type": "file",
+   "file": "Notes/UI References/Sleek Game and Roblox UI References.md",
+   "x": 0,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#ccfa42"
+  },
+  {
+   "id": "m9",
+   "type": "file",
+   "file": "Notes/Roblox Development/Monetisation Policy, Safety and Age Rules.md",
+   "x": 470,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#fa4270"
+  },
+  {
+   "id": "m10",
+   "type": "file",
+   "file": "Notes/Roblox Development/Discovery and the Algorithm.md",
+   "x": 940,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#fa4270"
+  },
+  {
+   "id": "m11",
+   "type": "file",
+   "file": "Notes/Roblox Development/Analytics, Live Ops and Events.md",
+   "x": 1410,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#fa4270"
+  },
+  {
+   "id": "m12",
+   "type": "file",
+   "file": "Notes/Testing & Quality/Testing Roblox Games.md",
+   "x": 1410,
+   "y": 1020,
+   "width": 380,
+   "height": 230,
+   "color": "#b7ff9e"
+  },
+  {
+   "id": "extras",
+   "type": "group",
+   "x": 1910,
+   "y": -60,
+   "width": 730,
+   "height": 1360,
+   "label": "Also useful"
+  },
+  {
+   "id": "x0",
+   "type": "file",
+   "file": "Notes/Player & User Psychology/Core Loops, Progression and Rewards.md",
+   "x": 1940,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#fa7042"
+  },
+  {
+   "id": "x1",
+   "type": "file",
+   "file": "Notes/Player & User Psychology/Roblox Audience and Virality.md",
+   "x": 2290,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#fa7042"
+  },
+  {
+   "id": "x2",
+   "type": "file",
+   "file": "Notes/Roblox Development/Trending Genres and Top Games 2025-2026.md",
+   "x": 1940,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#fa4270"
+  },
+  {
+   "id": "x3",
+   "type": "file",
+   "file": "Notes/Roblox Development/Dead Rails and 99 Nights in the Forest - Design Breakdowns.md",
+   "x": 2290,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#fa4270"
+  },
+  {
+   "id": "x4",
+   "type": "file",
+   "file": "Notes/Roblox Development/Trading System Walkthrough.md",
+   "x": 1940,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#fa4270"
+  },
+  {
+   "id": "x5",
+   "type": "file",
+   "file": "Notes/Roblox Development/Avatars, Character Customisation and Layered Clothing.md",
+   "x": 2290,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#fa4270"
+  },
+  {
+   "id": "x6",
+   "type": "file",
+   "file": "Notes/Roblox Development/Vehicles and Physics Constraints.md",
+   "x": 1940,
+   "y": 360,
+   "width": 320,
+   "height": 96,
+   "color": "#fa4270"
+  },
+  {
+   "id": "x7",
+   "type": "file",
+   "file": "Notes/Roblox Development/Audio and Sound Design on Roblox.md",
+   "x": 2290,
+   "y": 360,
+   "width": 320,
+   "height": 96,
+   "color": "#fa4270"
+  },
+  {
+   "id": "x8",
+   "type": "file",
+   "file": "Notes/Roblox Development/Building, Terrain and Lighting Workflow.md",
+   "x": 1940,
+   "y": 480,
+   "width": 320,
+   "height": 96,
+   "color": "#fa4270"
+  },
+  {
+   "id": "x9",
+   "type": "file",
+   "file": "Notes/Roblox Development/Localisation of Roblox Games.md",
+   "x": 2290,
+   "y": 480,
+   "width": 320,
+   "height": 96,
+   "color": "#fa4270"
+  },
+  {
+   "id": "x10",
+   "type": "file",
+   "file": "Notes/Roblox Development/Admin, Moderation and Reporting Tools.md",
+   "x": 1940,
+   "y": 600,
+   "width": 320,
+   "height": 96,
+   "color": "#fa4270"
+  },
+  {
+   "id": "x11",
+   "type": "file",
+   "file": "Notes/Roblox Development/UGC Item Creation and Selling.md",
+   "x": 2290,
+   "y": 600,
+   "width": 320,
+   "height": 96,
+   "color": "#fa4270"
+  },
+  {
+   "id": "x12",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/AI Inside Roblox Games.md",
+   "x": 1940,
+   "y": 720,
+   "width": 320,
+   "height": 96,
+   "color": "#ffd36e"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "m0",
+   "fromSide": "right",
+   "toNode": "m1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "2"
+  },
+  {
+   "id": "e2",
+   "fromNode": "m1",
+   "fromSide": "right",
+   "toNode": "m2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e3",
+   "fromNode": "m2",
+   "fromSide": "right",
+   "toNode": "m3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e4",
+   "fromNode": "m3",
+   "fromSide": "bottom",
+   "toNode": "m4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e5",
+   "fromNode": "m4",
+   "fromSide": "left",
+   "toNode": "m5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e6",
+   "fromNode": "m5",
+   "fromSide": "left",
+   "toNode": "m6",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e7",
+   "fromNode": "m6",
+   "fromSide": "left",
+   "toNode": "m7",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e8",
+   "fromNode": "m7",
+   "fromSide": "bottom",
+   "toNode": "m8",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e9",
+   "fromNode": "m8",
+   "fromSide": "right",
+   "toNode": "m9",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e10",
+   "fromNode": "m9",
+   "fromSide": "right",
+   "toNode": "m10",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e11",
+   "fromNode": "m10",
+   "fromSide": "right",
+   "toNode": "m11",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e12",
+   "fromNode": "m11",
+   "fromSide": "bottom",
+   "toNode": "m12",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  }
+ ]
+}

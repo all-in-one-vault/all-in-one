@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  width: 300px;
+}
+main {
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+h1 {
+  font-size: 16px;
+  margin: 0;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.stat {
+  border: 1px solid #8884;
+  border-radius: 8px;
+  padding: 8px;
+}
+.stat b {
+  display: block;
+  font-size: 20px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+}
+button {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #8886;
+  cursor: pointer;
+}
+.error {
+  color: #dc2626;
+  font-size: 13px;
+}
+a {
+  font-size: 13px;
+}

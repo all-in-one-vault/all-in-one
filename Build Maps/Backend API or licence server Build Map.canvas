@@ -1,0 +1,295 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": -260,
+   "width": 1790,
+   "height": 150,
+   "color": "6",
+   "text": "# \ud83d\uddc4\ufe0f Backend, API or licence server\nRead the cards in arrow order, then the side panel. Open any card to read the note.\nStart every build with [[AI Reference Guide]] \u2192 *Every build (read first)*."
+  },
+  {
+   "id": "m0",
+   "type": "file",
+   "file": "Notes/Backend & Data/Choosing a Backend as a Solo Dev.md",
+   "x": 0,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "m1",
+   "type": "file",
+   "file": "Notes/Backend & Data/ASP.NET Core Minimal API Zero to Deployed.md",
+   "x": 470,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "m2",
+   "type": "file",
+   "file": "Notes/Backend & Data/Node and TypeScript APIs with Hono and Fastify.md",
+   "x": 940,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "m3",
+   "type": "file",
+   "file": "Notes/Backend & Data/Schema Design Indexes and Migrations.md",
+   "x": 1410,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "m4",
+   "type": "file",
+   "file": "Notes/Backend & Data/Auth Protocols OAuth OIDC JWT and Passkeys.md",
+   "x": 1410,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "m5",
+   "type": "file",
+   "file": "Notes/Backend & Data/Webhooks Receiving and Sending Reliably.md",
+   "x": 940,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "m6",
+   "type": "file",
+   "file": "Notes/Backend & Data/Licence Server and Activation Backend.md",
+   "x": 470,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "m7",
+   "type": "file",
+   "file": "Notes/Backend & Data/Transactional Email for Apps.md",
+   "x": 0,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "m8",
+   "type": "file",
+   "file": "Notes/Backend & Data/Observability Logs Metrics Traces and Uptime.md",
+   "x": 0,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "m9",
+   "type": "file",
+   "file": "Notes/Backend & Data/Backups and Disaster Recovery.md",
+   "x": 470,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "m10",
+   "type": "file",
+   "file": "Notes/Backend & Data/GDPR and Data Protection for Small Apps.md",
+   "x": 940,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "extras",
+   "type": "group",
+   "x": 1910,
+   "y": -60,
+   "width": 730,
+   "height": 1020,
+   "label": "Also useful"
+  },
+  {
+   "id": "x0",
+   "type": "file",
+   "file": "Notes/Backend & Data/Payments Backend Deep Dive - Stripe Paddle and Polar.md",
+   "x": 1940,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "x1",
+   "type": "file",
+   "file": "Notes/Backend & Data/Multi-Tenant and Team Accounts.md",
+   "x": 2290,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "x2",
+   "type": "file",
+   "file": "Notes/Backend & Data/Admin Back-Office.md",
+   "x": 1940,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "x3",
+   "type": "file",
+   "file": "Notes/Backend & Data/Sync Engines for Local-First Apps - Server Side.md",
+   "x": 2290,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "x4",
+   "type": "file",
+   "file": "Notes/Backend & Data/Search and Analytics at Scale.md",
+   "x": 1940,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "x5",
+   "type": "file",
+   "file": "Notes/Testing & Quality/Load and Soak Testing for Backends.md",
+   "x": 2290,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#b7ff9e"
+  },
+  {
+   "id": "x6",
+   "type": "file",
+   "file": "Notes/Testing & Quality/Contract Testing Between App and Your Own API.md",
+   "x": 1940,
+   "y": 360,
+   "width": 320,
+   "height": 96,
+   "color": "#b7ff9e"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "m0",
+   "fromSide": "right",
+   "toNode": "m1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "2"
+  },
+  {
+   "id": "e2",
+   "fromNode": "m1",
+   "fromSide": "right",
+   "toNode": "m2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e3",
+   "fromNode": "m2",
+   "fromSide": "right",
+   "toNode": "m3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e4",
+   "fromNode": "m3",
+   "fromSide": "bottom",
+   "toNode": "m4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e5",
+   "fromNode": "m4",
+   "fromSide": "left",
+   "toNode": "m5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e6",
+   "fromNode": "m5",
+   "fromSide": "left",
+   "toNode": "m6",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e7",
+   "fromNode": "m6",
+   "fromSide": "left",
+   "toNode": "m7",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e8",
+   "fromNode": "m7",
+   "fromSide": "bottom",
+   "toNode": "m8",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e9",
+   "fromNode": "m8",
+   "fromSide": "right",
+   "toNode": "m9",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e10",
+   "fromNode": "m9",
+   "fromSide": "right",
+   "toNode": "m10",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  }
+ ]
+}

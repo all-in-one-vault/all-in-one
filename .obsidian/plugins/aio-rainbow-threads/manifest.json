@@ -1,0 +1,9 @@
+{
+  "id": "aio-rainbow-threads",
+  "name": "All-in-One Rainbow Threads",
+  "version": "2.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Graph view: each link takes the colour of the section it belongs to, so links glow in rainbow threads.",
+  "author": "All-in-One vault (written by Claude)",
+  "isDesktopOnly": false
+}

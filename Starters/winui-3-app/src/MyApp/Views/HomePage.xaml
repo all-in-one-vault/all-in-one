@@ -1,0 +1,26 @@
+<Page x:Class="MyApp.Views.HomePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer>
+    <StackPanel Padding="{StaticResource PagePadding}" Spacing="12" MaxWidth="720" HorizontalAlignment="Left">
+      <TextBlock Text="Home" Style="{StaticResource TitleTextBlockStyle}" />
+
+      <Border Padding="16" CornerRadius="8"
+              Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+              BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+        <StackPanel Spacing="8">
+          <TextBox Header="Your name" PlaceholderText="Sam"
+                   Text="{x:Bind ViewModel.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Greet" Style="{StaticResource AccentButtonStyle}" Command="{x:Bind ViewModel.GreetCommand}" />
+            <Button Content="Settings" Command="{x:Bind ViewModel.OpenSettingsCommand}" />
+          </StackPanel>
+          <TextBlock Text="{x:Bind ViewModel.Greeting, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+        </StackPanel>
+      </Border>
+
+      <TextBlock Text="History" Style="{StaticResource SubtitleTextBlockStyle}" />
+      <ListView ItemsSource="{x:Bind ViewModel.History}" SelectionMode="None" />
+    </StackPanel>
+  </ScrollViewer>
+</Page>

@@ -1,0 +1,193 @@
+/* Right Sidebar Galaxy: the space look for the right sidebar —
+   backlinks, outgoing links, outline, tags, properties and the local graph.
+   Mirrors sidebar-galaxy.css (left sidebar). Turn on/off in Settings → Appearance → CSS snippets. */
+
+/* ---------- Backdrop: mirrored nebula + stars ---------- */
+.theme-dark .workspace-split.mod-right-split,
+.theme-dark .workspace-ribbon.mod-right {
+  background:
+    radial-gradient(ellipse 140% 40% at 100% 0%, rgba(34, 211, 238, 0.26), transparent 70%),
+    radial-gradient(ellipse 120% 30% at 0% 50%, rgba(236, 72, 153, 0.12), transparent 70%),
+    radial-gradient(ellipse 140% 38% at 0% 100%, rgba(124, 58, 237, 0.34), transparent 70%),
+    radial-gradient(1px 1px at 30% 20%, rgba(255,255,255,.6) 50%, transparent 51%) 0 0 / 230px 250px,
+    radial-gradient(1px 1px at 75% 65%, rgba(233,226,255,.5) 50%, transparent 51%) 0 0 / 230px 250px,
+    radial-gradient(1.3px 1.3px at 50% 88%, rgba(255,255,255,.45) 50%, transparent 51%) 0 0 / 230px 250px,
+    #06050f;
+}
+.theme-dark .workspace-split.mod-right-split .workspace-leaf,
+.theme-dark .workspace-split.mod-right-split .workspace-tabs,
+.theme-dark .workspace-split.mod-right-split .workspace-tab-container,
+.theme-dark .workspace-split.mod-right-split .workspace-tab-header-container,
+.theme-dark .workspace-split.mod-right-split .workspace-tab-header-container-inner,
+.theme-dark .workspace-split.mod-right-split .workspace-leaf-content,
+.theme-dark .workspace-split.mod-right-split .view-header,
+.theme-dark .workspace-split.mod-right-split .view-content,
+.theme-dark .workspace-split.mod-right-split .nav-header {
+  background: transparent !important;
+}
+.theme-dark .workspace-split.mod-right-split {
+  border-left: none;
+  box-shadow: inset 1px 0 0 rgba(34, 211, 238, 0.28), -6px 0 24px -12px rgba(34, 211, 238, 0.45);
+}
+
+/* ---------- Tab icons along the top ---------- */
+.mod-right-split .workspace-tab-header {
+  border-radius: 10px;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.mod-right-split .workspace-tab-header:hover {
+  background: rgba(34, 211, 238, 0.10) !important;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.30);
+}
+.mod-right-split .workspace-tab-header.is-active {
+  background: linear-gradient(180deg, rgba(167, 139, 250, 0.22), rgba(34, 211, 238, 0.10)) !important;
+  box-shadow: inset 0 -2px 0 #67e8f9, 0 0 16px rgba(167, 139, 250, 0.35);
+}
+.mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: #67e8f9;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.85));
+}
+.mod-right-split .nav-buttons-container .clickable-icon:hover,
+.mod-right-split .view-actions .clickable-icon:hover {
+  color: #67e8f9;
+  background: rgba(34, 211, 238, 0.10);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
+}
+
+/* ---------- Section headers ("Linked mentions", "Unlinked mentions", "Links", …) ---------- */
+.mod-right-split .backlink-pane > .tree-item-self,
+.mod-right-split .outgoing-link-pane > .tree-item-self {
+  border-radius: 10px;
+  font-size: 0.78em;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #67e8f9;
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
+}
+.mod-right-split .tree-item-flair {
+  border-radius: 999px;
+  padding: 1px 8px;
+  color: #0b0a24;
+  font-weight: 700;
+  background: linear-gradient(90deg, #67e8f9, #a78bfa);
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.55);
+}
+
+/* ---------- Backlink / outgoing results as glass cards ---------- */
+.mod-right-split .search-result-container .tree-item.search-result {
+  margin: 6px 4px;
+  border-radius: 12px;
+  background: rgba(14, 11, 36, 0.62);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.12);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.mod-right-split .search-result-container .tree-item.search-result:hover {
+  border-color: rgba(103, 232, 249, 0.55);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.25);
+}
+.mod-right-split .search-result-file-title {
+  color: #ece8ff;
+  font-weight: 600;
+}
+.mod-right-split .search-result-file-title:hover { color: #ffffff; }
+.mod-right-split .search-result-file-matches {
+  background: rgba(6, 5, 15, 0.45) !important;
+  border-top: 1px solid rgba(167, 139, 250, 0.15);
+}
+.mod-right-split .search-result-file-match {
+  color: #b9b3dd;
+  border-radius: 8px;
+}
+.mod-right-split .search-result-file-match:hover {
+  color: #ffffff;
+  background: rgba(34, 211, 238, 0.08) !important;
+}
+.mod-right-split .search-result-file-matched-text {
+  color: #0b0a24;
+  background: linear-gradient(90deg, #67e8f9, #c4b5fd);
+  border-radius: 4px;
+  padding: 0 2px;
+  box-shadow: 0 0 8px rgba(103, 232, 249, 0.5);
+}
+
+/* ---------- Outline: headings as a glowing table of contents ---------- */
+.workspace-leaf-content[data-type="outline"] .tree-item-self {
+  border-radius: 9px;
+  color: #cfcbe8;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.workspace-leaf-content[data-type="outline"] .view-content > div > .tree-item > .tree-item-self,
+.workspace-leaf-content[data-type="outline"] .tree-item[data-level="1"] > .tree-item-self {
+  color: #ffffff;
+  font-weight: 700;
+}
+.workspace-leaf-content[data-type="outline"] .tree-item-self:hover {
+  color: #ffffff;
+  background: linear-gradient(90deg, rgba(167, 139, 250, 0.22), transparent 85%) !important;
+  box-shadow: inset 2px 0 0 #a78bfa;
+}
+.workspace-leaf-content[data-type="outline"] .tree-item-self.is-active {
+  color: #ffffff;
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.28), rgba(34, 211, 238, 0.04)) !important;
+  box-shadow: inset 3px 0 0 #67e8f9, 0 0 14px rgba(34, 211, 238, 0.25);
+}
+.workspace-leaf-content[data-type="outline"] .tree-item-children {
+  border-inline-start-color: rgba(167, 139, 250, 0.35) !important;
+  --nav-indentation-guide-color: rgba(167, 139, 250, 0.35);
+}
+
+/* ---------- Tags pane: tags as glowing pills with count badges ---------- */
+.tag-pane-tag.tree-item-self {
+  border-radius: 999px;
+  margin: 2px 0;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.tag-pane-tag .tree-item-inner-text {
+  color: #f0abfc !important;
+  text-shadow: 0 0 8px rgba(240, 171, 252, 0.35);
+}
+.tag-pane-tag.tree-item-self:hover {
+  background: rgba(240, 171, 252, 0.10) !important;
+  box-shadow: 0 0 12px rgba(240, 171, 252, 0.30);
+}
+.tag-pane-tag-count.tree-item-flair {
+  background: linear-gradient(90deg, #f0abfc, #a78bfa) !important;
+}
+
+/* ---------- Properties panels ---------- */
+.mod-right-split .workspace-leaf-content[data-type="file-properties"] .metadata-container,
+.mod-right-split .workspace-leaf-content[data-type="all-properties"] .view-content {
+  border-radius: 14px;
+  background: rgba(14, 11, 36, 0.55) !important;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+}
+.mod-right-split .metadata-property:hover {
+  background: rgba(167, 139, 250, 0.08);
+  border-radius: 8px;
+}
+.mod-right-split .metadata-property-key { color: #a5b4fc; }
+
+/* ---------- Search box and empty states ---------- */
+.mod-right-split .search-input-container input {
+  border-radius: 999px;
+  background: rgba(14, 11, 36, 0.75);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  box-shadow: inset 0 0 10px rgba(124, 58, 237, 0.15);
+}
+.mod-right-split .search-input-container input:focus {
+  border-color: #67e8f9;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25), 0 0 16px rgba(34, 211, 238, 0.3);
+}
+.mod-right-split .search-empty-state,
+.mod-right-split .pane-empty {
+  color: #8b85b5;
+  font-style: italic;
+}
+
+/* ---------- Thin glowing scrollbar ---------- */
+.mod-right-split ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.55), rgba(167, 139, 250, 0.45));
+  border-radius: 8px;
+}

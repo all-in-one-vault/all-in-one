@@ -1,0 +1,15 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found" noindex>
+  <div class="mx-auto max-w-xl px-6 py-32 text-center">
+    <p class="text-sm font-semibold text-brand-600">404</p>
+    <h1 class="mt-2 text-3xl font-bold">That page is not here</h1>
+    <p class="mt-4 text-slate-600 dark:text-slate-400">It may have moved. Try the docs or go home.</p>
+    <div class="mt-8 flex justify-center gap-4">
+      <a href="/" class="rounded-lg bg-brand-600 px-4 py-2 text-white">Home</a>
+      <a href="/docs" class="rounded-lg border border-slate-300 px-4 py-2 dark:border-slate-700">Docs</a>
+    </div>
+  </div>
+</BaseLayout>

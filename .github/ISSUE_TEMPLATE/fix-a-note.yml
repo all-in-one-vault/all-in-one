@@ -1,0 +1,23 @@
+name: Fix a note
+description: Something in a note is wrong, outdated or unclear
+labels: [note-fix]
+body:
+  - type: input
+    id: note
+    attributes:
+      label: Note title
+      placeholder: e.g. Discord Bot Architecture and Scaling
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+      description: Quote the line if you can, and say what it should say instead.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to official docs or another reliable source, if you have one.

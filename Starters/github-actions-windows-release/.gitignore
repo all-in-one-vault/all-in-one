@@ -1,0 +1,14 @@
+bin/
+obj/
+out/
+publish/
+artifacts/
+TestResults/
+.vs/
+.idea/
+*.user
+*.db
+*.db-shm
+*.db-wal
+.env
+Releases/

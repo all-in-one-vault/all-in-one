@@ -1,0 +1,13 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; --bg: #1e1f22; --fg: #f2f3f5; --accent: #5865f2; --muted: #b5bac1; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); display: grid; place-items: center; }
+main { width: min(480px, 100% - 32px); padding: 16px 0; }
+.status { color: var(--muted); text-align: center; }
+.tap { width: 100%; min-height: 96px; font-size: 1.5rem; font-weight: 700; border: 0; border-radius: 16px; background: var(--accent); color: #fff; touch-action: manipulation; cursor: pointer; }
+.tap:active { transform: scale(0.98); }
+.tap:disabled { opacity: 0.5; cursor: default; }
+ol { padding-left: 1.25rem; }
+li.me { font-weight: 700; }
+.bar { height: 6px; background: #313338; border-radius: 3px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .tap:active { transform: none; } }

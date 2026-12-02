@@ -1,0 +1,18 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest          # use ubuntu-latest for projects with no Windows targets
+    steps:
+      - uses: actions/checkout@v7    # pin to a commit SHA in real repos
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet restore --locked-mode
+      - run: dotnet build -c Release --no-restore
+      - run: dotnet test --solution MySolution.slnx -c Release --no-build   # MTP mode syntax

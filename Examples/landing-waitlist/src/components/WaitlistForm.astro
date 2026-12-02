@@ -1,0 +1,135 @@
+---
+interface Props { id?: string }
+const { id = "join" } = Astro.props;
+---
+
+<form
+  id={id}
+  method="post"
+  action="/api/waitlist"
+  class="waitlist w-full max-w-md scroll-mt-24"
+  novalidate
+  data-state="idle"
+>
+  <div class="flex flex-col gap-2 sm:flex-row">
+    <label for={`${id}-email`} class="sr-only">Email address</label>
+    <input
+      id={`${id}-email`}
+      name="email"
+      type="email"
+      inputmode="email"
+      autocomplete="email"
+      required
+      placeholder="you@example.com"
+      aria-describedby={`${id}-hint ${id}-error`}
+      class="h-11 w-full min-w-0 rounded-control sm:w-auto sm:flex-1 border border-line-strong bg-panel px-3.5 text-[15px] text-ink placeholder:text-muted transition duration-150 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/20 aria-[invalid=true]:border-danger"
+    />
+    <!-- Honeypot: hidden from people and screen readers; bots fill it in. -->
+    <div class="hidden" aria-hidden="true">
+      <label>Company <input name="company" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <button type="submit" class="btn-primary shrink-0">
+      <svg class="spinner hidden size-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".25" stroke-width="3"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg>
+      <span class="label">Join the waitlist</span>
+    </button>
+  </div>
+  <p id={`${id}-error`} class="error mt-2 hidden text-sm text-danger" role="alert"></p>
+  <p id={`${id}-hint`} class="hint mt-3 text-[13px] text-muted">
+    One email when early access opens. No spam, unsubscribe any time.
+  </p>
+  <p class="count-line mt-1.5 flex items-center gap-2 text-[13px] text-ink-2" hidden>
+    <span class="size-1.5 rounded-full bg-ok" aria-hidden="true"></span><span class="count tabular-nums"></span>
+  </p>
+  <div class="success mt-1 hidden items-start gap-3 rounded-card border border-line bg-panel p-4 text-sm" role="status">
+    <svg class="mt-0.5 size-5 shrink-0 text-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></svg>
+    <div>
+      <p class="success-title font-semibold">You're on the list.</p>
+      <p class="success-body mt-0.5 text-muted">We'll email you once, when early access opens.</p>
+    </div>
+  </div>
+</form>
+
+<script>
+  type Reply = { ok: boolean; already?: boolean; count?: number; message?: string };
+
+  const fmt = new Intl.NumberFormat("en-GB");
+  const countText = (n: number) => (n === 0 ? "Be one of the first to join." : `${fmt.format(n)} ${n === 1 ? "person has" : "people have"} joined so far.`);
+
+  for (const form of document.querySelectorAll<HTMLFormElement>("form.waitlist")) {
+    const input = form.querySelector<HTMLInputElement>("input[name=email]")!;
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const label = button.querySelector<HTMLSpanElement>(".label")!;
+    const spinner = button.querySelector<SVGElement>(".spinner")!;
+    const error = form.querySelector<HTMLParagraphElement>(".error")!;
+    const success = form.querySelector<HTMLDivElement>(".success")!;
+    const countLine = form.querySelector<HTMLParagraphElement>(".count-line")!;
+    const count = form.querySelector<HTMLSpanElement>(".count")!;
+
+    const showCount = (n: number) => {
+      count.textContent = countText(n);
+      countLine.hidden = false;
+    };
+    fetch("/api/waitlist", { headers: { accept: "application/json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { count: number } | null) => d && showCount(d.count))
+      .catch(() => {}); // the count is a nice-to-have; the form works without it
+
+    const setError = (msg: string) => {
+      error.textContent = msg;
+      error.classList.toggle("hidden", !msg);
+      input.setAttribute("aria-invalid", msg ? "true" : "false");
+    };
+    const setPending = (pending: boolean) => {
+      form.dataset.state = pending ? "pending" : "idle";
+      button.disabled = pending; // double submit impossible
+      spinner.classList.toggle("hidden", !pending);
+      label.textContent = pending ? "Joining…" : "Join the waitlist";
+    };
+
+    // Validate on blur (not on every keystroke), clear the error as soon as it's fixed.
+    input.addEventListener("blur", () => {
+      if (input.value && !input.validity.valid) setError("Enter an email like name@example.com.");
+    });
+    input.addEventListener("input", () => {
+      if (input.validity.valid) setError("");
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (form.dataset.state === "pending") return;
+      if (!input.value.trim() || !input.validity.valid) {
+        setError(input.value.trim() ? "Enter an email like name@example.com." : "Enter your email to join.");
+        input.focus();
+        return;
+      }
+      setError("");
+      setPending(true);
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { accept: "application/json" },
+        });
+        const data = (await res.json()) as Reply;
+        if (!res.ok || !data.ok) {
+          setError(data.message ?? "Something went wrong on our side. Try again in a minute.");
+          input.focus();
+          return;
+        }
+        form.dataset.state = "done";
+        form.querySelector(".flex")?.classList.add("hidden");
+        form.querySelector(".hint")?.classList.add("hidden");
+        form.querySelector<HTMLElement>(".count-line")!.hidden = true;
+        success.classList.replace("hidden", "flex");
+        if (data.already) {
+          success.querySelector(".success-title")!.textContent = "You're already on the list.";
+          success.querySelector(".success-body")!.textContent = "No need to sign up twice. We'll be in touch.";
+        }
+      } catch {
+        setError("You seem to be offline. Check your connection and try again.");
+      } finally {
+        if (form.dataset.state === "pending") setPending(false);
+      }
+    });
+  }
+</script>

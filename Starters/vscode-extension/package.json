@@ -1,0 +1,79 @@
+{
+  "name": "word-tools",
+  "displayName": "Word Tools",
+  "description": "Word count in the status bar, date insert and a stats panel.",
+  "version": "0.1.0",
+  "publisher": "your-publisher",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": { "type": "git", "url": "https://github.com/OWNER/word-tools" },
+  "engines": { "vscode": "^1.100.0" },
+  "categories": ["Other"],
+  "keywords": ["word count", "writing", "markdown"],
+  "main": "./dist/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      { "command": "wordTools.insertDate", "title": "Insert Date", "category": "Word Tools" },
+      { "command": "wordTools.showStats", "title": "Show Stats", "category": "Word Tools", "icon": "$(graph)" }
+    ],
+    "menus": {
+      "editor/title": [{ "command": "wordTools.showStats", "when": "editorLangId == markdown", "group": "navigation" }],
+      "commandPalette": [{ "command": "wordTools.insertDate", "when": "editorIsOpen && !editorReadonly" }]
+    },
+    "keybindings": [{ "command": "wordTools.insertDate", "key": "ctrl+alt+d", "mac": "cmd+alt+d", "when": "editorTextFocus" }],
+    "configuration": {
+      "title": "Word Tools",
+      "properties": {
+        "wordTools.showInStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the word count of the active editor in the status bar."
+        },
+        "wordTools.dateFormat": {
+          "type": "string",
+          "enum": ["iso", "uk", "long"],
+          "enumDescriptions": ["2026-11-28", "28/11/2026", "28 November 2026"],
+          "default": "iso",
+          "description": "Format used by Insert Date."
+        },
+        "wordTools.wordsPerMinute": {
+          "type": "number",
+          "default": 230,
+          "minimum": 50,
+          "maximum": 1000,
+          "description": "Reading speed used for the reading-time estimate."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run package:build",
+    "compile": "pnpm run check-types && node esbuild.mjs",
+    "package:build": "pnpm run check-types && node esbuild.mjs --production",
+    "watch": "node esbuild.mjs --watch",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "compile-tests": "tsc -p . --outDir out",
+    "check-types": "tsc --noEmit",
+    "lint": "biome check src",
+    "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
+    "test": "vscode-test",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "1.100.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "ovsx": "^1.4.0",
+    "typescript": "^6.0.3"
+  }
+}

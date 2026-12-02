@@ -1,0 +1,121 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": -260,
+   "width": 1790,
+   "height": 150,
+   "color": "6",
+   "text": "# \ud83d\udd0c Plugin or extension for another app\nRead the cards in arrow order, then the side panel. Open any card to read the note.\nStart every build with [[AI Reference Guide]] \u2192 *Every build (read first)*."
+  },
+  {
+   "id": "m0",
+   "type": "file",
+   "file": "Notes/App Types Playbook/VS Code and Obsidian Plugins Build Guide.md",
+   "x": 0,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m1",
+   "type": "file",
+   "file": "Notes/App Types Playbook/Raycast and PowerToys Command Palette Extensions.md",
+   "x": 470,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m2",
+   "type": "file",
+   "file": "Notes/App Types Playbook/Stream Deck and OBS Plugins Build Guide.md",
+   "x": 940,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m3",
+   "type": "file",
+   "file": "Notes/App Types Playbook/Windows Shell Extensions and Context Menus Build Guide.md",
+   "x": 1410,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m4",
+   "type": "file",
+   "file": "Notes/App Types Playbook/Figma, Blender and Roblox Studio Plugins Build Guide.md",
+   "x": 1410,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m5",
+   "type": "file",
+   "file": "Notes/Software Architecture/Plugin and Extension Architectures.md",
+   "x": 940,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ff9ecd"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "m0",
+   "fromSide": "right",
+   "toNode": "m1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "2"
+  },
+  {
+   "id": "e2",
+   "fromNode": "m1",
+   "fromSide": "right",
+   "toNode": "m2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e3",
+   "fromNode": "m2",
+   "fromSide": "right",
+   "toNode": "m3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e4",
+   "fromNode": "m3",
+   "fromSide": "bottom",
+   "toNode": "m4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e5",
+   "fromNode": "m4",
+   "fromSide": "left",
+   "toNode": "m5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  }
+ ]
+}

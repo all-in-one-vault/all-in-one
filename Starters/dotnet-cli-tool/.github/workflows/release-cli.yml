@@ -1,0 +1,89 @@
+name: release-cli
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest,  rid: win-x64,   exe: mytool.exe }
+          - { os: windows-11-arm,  rid: win-arm64, exe: mytool.exe }   # native Arm64 runner for AOT
+          - { os: ubuntu-latest,   rid: linux-x64, exe: mytool }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Version from tag
+        id: ver
+        shell: pwsh
+        run: |
+          $v = '${{ github.ref_name }}'.TrimStart('v')
+          if ($v -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') { throw "Bad tag $v" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+      - run: dotnet test --solution MyTool.slnx -c Release
+      - name: Publish AOT
+        run: dotnet publish src/MyTool -c Release -r ${{ matrix.rid }} -p:PublishAot=true -p:Version=${{ steps.ver.outputs.version }} -o out
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          ./out/${{ matrix.exe }} --version
+          ./out/${{ matrix.exe }} scan . --top 1 --json | ConvertFrom-Json | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "smoke test failed" }
+      # Windows: sign out/mytool.exe here (Artifact Signing action) before zipping.
+      - name: Zip + hash
+        shell: pwsh
+        run: |
+          $name = "mytool-${{ steps.ver.outputs.version }}-${{ matrix.rid }}.zip"
+          Compress-Archive -Path out/${{ matrix.exe }} -DestinationPath $name
+          (Get-FileHash $name -Algorithm SHA256).Hash.ToLower() + "  $name" | Out-File "$name.sha256" -Encoding ascii
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.rid }}
+          path: mytool-*.zip*
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" dist/* --verify-tag --generate-notes
+      - name: Pack + push dotnet tool
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          dotnet pack src/MyTool -c Release -p:Version=$v
+          dotnet nuget push "artifacts/nupkg/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+  winget:
+    needs: release
+    if: ${{ !contains(github.ref_name, '-') }}      # skip prereleases
+    runs-on: windows-latest
+    steps:
+      - name: Update winget manifest
+        shell: pwsh
+        env:
+          WINGET_PAT: ${{ secrets.WINGET_PAT }}
+        run: |
+          $v = '${{ github.ref_name }}'.TrimStart('v')
+          $base = "https://github.com/${{ github.repository }}/releases/download/v$v"
+          Invoke-WebRequest https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe
+          .\wingetcreate.exe update YourCompany.MyTool --version $v `
+            --urls "$base/mytool-$v-win-x64.zip|x64" "$base/mytool-$v-win-arm64.zip|arm64" `
+            --submit --token $env:WINGET_PAT

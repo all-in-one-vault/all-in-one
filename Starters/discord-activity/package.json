@@ -1,0 +1,30 @@
+{
+  "name": "tap-race-activity",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev:client": "vite",
+    "dev:server": "tsx watch server/src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "build": "npm run typecheck && vite build && tsc -p tsconfig.server.json",
+    "start": "node dist-server/server/src/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@discord/embedded-app-sdk": "2.5.0",
+    "@hono/node-server": "2.1.11",
+    "hono": "4.13.23",
+    "ws": "8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/ws": "8.18.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

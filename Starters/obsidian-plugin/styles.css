@@ -1,0 +1,8 @@
+/* Scope every rule to the plugin and use Obsidian's CSS variables so themes work. */
+.word-goal-status.is-done {
+  color: var(--text-success);
+}
+.word-goal-status {
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,68 @@
+@page "/issues"
+@rendermode InteractiveServer
+@using IssueBoard.Data
+@using IssueBoard.Components.Issues
+@using Microsoft.AspNetCore.Components.QuickGrid
+@inject IssueService Issues
+
+<PageTitle>Issues</PageTitle>
+<h1>Issues</h1>
+
+<IssueEditor OnCreated="ReloadAsync" />
+
+<nav class="filters" aria-label="Filter by status">
+    <button @onclick="() => FilterAsync(null)" aria-pressed="@(filter is null)">All</button>
+    @foreach (var s in Enum.GetValues<IssueStatus>())
+    {
+        <button @onclick="() => FilterAsync(s)" aria-pressed="@(filter == s)">@s</button>
+    }
+</nav>
+
+@if (items is null)
+{
+    <p>Loading…</p>
+}
+else if (items.Count == 0)
+{
+    <p class="empty">No issues yet. Add the first one above.</p>
+}
+else
+{
+    <QuickGrid Items="items.AsQueryable()" Pagination="pagination" Class="issues">
+        <PropertyColumn Property="i => i.Title" Sortable="true" />
+        <PropertyColumn Property="i => i.Priority" Sortable="true" />
+        <PropertyColumn Property="i => i.Status" Sortable="true" />
+        <PropertyColumn Property="i => i.CreatedAt" Format="yyyy-MM-dd HH:mm" Title="Created (UTC)" Sortable="true" />
+        <TemplateColumn Title="Move">
+            @if (context.Status != IssueStatus.Done)
+            {
+                <button @onclick="() => AdvanceAsync(context)">→ @Next(context.Status)</button>
+            }
+        </TemplateColumn>
+    </QuickGrid>
+    <Paginator State="pagination" />
+}
+
+@code {
+    private List<Issue>? items;
+    private IssueStatus? filter;
+    private readonly PaginationState pagination = new() { ItemsPerPage = 20 };
+
+    protected override Task OnInitializedAsync() => ReloadAsync();
+
+    private async Task ReloadAsync() => items = [.. await Issues.ListAsync(filter)];
+
+    private async Task FilterAsync(IssueStatus? s)
+    {
+        filter = s;
+        await ReloadAsync();
+    }
+
+    private static IssueStatus Next(IssueStatus s) => s == IssueStatus.Open ? IssueStatus.InProgress : IssueStatus.Done;
+
+    private async Task AdvanceAsync(Issue issue)
+    {
+        await Issues.SetStatusAsync(issue.Id, Next(issue.Status));
+        await ReloadAsync();
+    }
+}

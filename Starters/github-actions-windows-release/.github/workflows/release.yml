@@ -1,0 +1,260 @@
+name: release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read                    # raised per job where needed
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  APP_PROJECT: src/MyTray/MyTray.csproj
+  MAIN_EXE: MyTray.exe
+  PACK_ID: YourCompany.MyTray       # never change after the first release
+  PACK_TITLE: My Tray
+  PACK_AUTHORS: YourCompany
+  ICON: src/MyTray/Assets/app.ico
+  VPK_VERSION: 1.2.161              # must equal the Velopack NuGet version in Directory.Packages.props
+  AZURESIGNTOOL_VERSION: 7.0.1
+  EXPECTED_SIGNER: CN=YourCompany*  # Get-AuthenticodeSignature subject pattern
+
+jobs:
+  # ------------------------------------------------------------------ prepare
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      prerelease: ${{ steps.ver.outputs.prerelease }}
+      channel: ${{ steps.ver.outputs.channel }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Version and channel from tag
+        id: ver
+        shell: pwsh
+        run: |
+          $v = '${{ github.ref_name }}'.TrimStart('v')
+          if ($v -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') { throw "Tag '$v' is not SemVer (vX.Y.Z or vX.Y.Z-pre)" }
+          $pre = $v.Contains('-')
+          "version=$v"                                       >> $env:GITHUB_OUTPUT
+          "prerelease=$($pre.ToString().ToLower())"         >> $env:GITHUB_OUTPUT
+          "channel=$(if ($pre) { 'beta' } else { 'win' })"  >> $env:GITHUB_OUTPUT
+      - name: Release notes from CHANGELOG
+        shell: pwsh
+        run: |
+          $v = '${{ steps.ver.outputs.version }}'
+          $lines = Get-Content docs/CHANGELOG.md
+          $start = ($lines | Select-String -SimpleMatch "## [$v]" | Select-Object -First 1).LineNumber
+          if (-not $start) { throw "docs/CHANGELOG.md has no '## [$v]' section" }
+          $rest = $lines[$start..($lines.Count - 1)]
+          $end = ($rest | Select-String -Pattern '^## \[' | Select-Object -First 1).LineNumber
+          $body = if ($end) { $rest[0..($end - 2)] } else { $rest }
+          ($body -join "`n").Trim() | Set-Content release-notes.md -Encoding utf8
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-notes
+          path: release-notes.md
+
+  # --------------------------------------------------------------------- test
+  test:
+    needs: prepare
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet restore --locked-mode
+      - run: dotnet build -c Release --no-restore -p:Version=${{ needs.prepare.outputs.version }}
+      - run: dotnet test --solution MyTray.slnx -c Release --no-build   # MTP mode (global.json "test" runner)
+
+  # ------------------------------------------------------------------ package
+  package:
+    needs: [prepare, test]
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - arch: x64
+            rid: win-x64
+            runner: windows-latest
+            suffix: ''
+          - arch: arm64
+            rid: win-arm64
+            runner: windows-11-arm        # native Arm64 so the smoke test can run the exe
+            suffix: '-arm64'
+    runs-on: ${{ matrix.runner }}
+    environment: release
+    permissions:
+      contents: read
+      id-token: write                     # OIDC to Azure
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      CHANNEL: ${{ needs.prepare.outputs.channel }}${{ matrix.suffix }}
+      PRERELEASE: ${{ needs.prepare.outputs.prerelease }}
+      SIGN_MODE: ${{ vars.SIGN_MODE }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/download-artifact@v7
+        with:
+          name: release-notes
+
+      - name: Publish ${{ matrix.rid }}
+        run: >
+          dotnet publish ${{ env.APP_PROJECT }} -c Release -r ${{ matrix.rid }} --self-contained
+          -p:Version=${{ env.VERSION }} -o publish
+
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          $p = Start-Process ".\publish\$env:MAIN_EXE" -ArgumentList '--smoke-test' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Smoke test failed with exit code $($p.ExitCode)" }
+
+      - name: Azure login (OIDC)
+        if: env.SIGN_MODE == 'artifact' || env.SIGN_MODE == 'keyvault'
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Install tools
+        shell: pwsh
+        run: |
+          dotnet tool install -g vpk --version $env:VPK_VERSION
+          if ($env:SIGN_MODE -eq 'keyvault') { dotnet tool install -g AzureSignTool --version $env:AZURESIGNTOOL_VERSION }
+
+      - name: Download previous release (for delta packages)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $pre = if ($env:PRERELEASE -eq 'true') { @('--pre') } else { @() }
+          vpk download github --repoUrl "https://github.com/${{ github.repository }}" --token $env:GH_TOKEN `
+            --channel $env:CHANNEL --outputDir Releases @pre
+          if ($LASTEXITCODE -ne 0) { Write-Warning "No previous release on channel $env:CHANNEL (first release?)"; $global:LASTEXITCODE = 0 }
+
+      - name: Pack (and sign)
+        shell: pwsh
+        run: |
+          $sign = switch ($env:SIGN_MODE) {
+            'artifact' { @('--azureTrustedSignFile', (Resolve-Path signing/metadata.json).Path) }
+            'keyvault' {
+              # -kvm = DefaultAzureCredential, which picks up the azure/login session.
+              $t = "azuresigntool sign -kvu ${{ vars.KV_URL }} -kvc ${{ vars.KV_CERT }} -kvm " +
+                   "-tr http://timestamp.digicert.com -td sha256 -fd sha256 -d `"$env:PACK_TITLE`" {{file...}}"
+              @('--signTemplate', $t)
+            }
+            'none'     { Write-Warning 'SIGN_MODE=none: building UNSIGNED packages'; @() }
+            default    { throw "Set repo variable SIGN_MODE to artifact, keyvault or none (got '$env:SIGN_MODE')" }
+          }
+          vpk pack `
+            --packId $env:PACK_ID --packVersion $env:VERSION --packDir publish --mainExe $env:MAIN_EXE `
+            --packTitle "$env:PACK_TITLE" --packAuthors "$env:PACK_AUTHORS" --icon $env:ICON `
+            --releaseNotes release-notes.md --channel $env:CHANNEL --outputDir Releases `
+            @sign
+          if ($LASTEXITCODE -ne 0) { throw "vpk pack failed ($LASTEXITCODE)" }
+
+      - name: Verify signatures (publisher + timestamp)
+        if: env.SIGN_MODE != 'none'
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem Releases -Filter "*-$env:CHANNEL-Setup.exe" | Select-Object -First 1
+          $zip   = Get-ChildItem Releases -Filter "*-$env:CHANNEL-Portable.zip" | Select-Object -First 1
+          if (-not $setup -or -not $zip) { throw "Setup.exe or Portable.zip for channel $env:CHANNEL not found" }
+          Expand-Archive $zip.FullName -DestinationPath verify -Force
+          $files = @($setup) + @(Get-ChildItem verify -Recurse -Include $env:MAIN_EXE, 'Update.exe')
+          $bad = foreach ($f in $files) {
+            $s = Get-AuthenticodeSignature $f.FullName
+            if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notlike $env:EXPECTED_SIGNER -or -not $s.TimeStamperCertificate) {
+              "$($f.Name): $($s.Status) / $($s.SignerCertificate.Subject) / timestamp: $([bool]$s.TimeStamperCertificate)"
+            }
+          }
+          if ($bad) { $bad; throw 'Unsigned, wrongly signed or untimestamped files' }
+          Remove-Item verify -Recurse -Force
+
+      - name: Keep only this release's files
+        shell: pwsh
+        run: |
+          # vpk download brought older packages for delta generation; don't re-upload them.
+          Get-ChildItem Releases -Filter '*.nupkg' | Where-Object { $_.Name -notlike "*-$env:VERSION-*" } | Remove-Item
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: releases-${{ matrix.arch }}
+          path: Releases/
+          if-no-files-found: error
+
+  # ------------------------------------------------------------------ publish
+  publish:
+    needs: [prepare, package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write                     # create the release
+      id-token: write                     # provenance attestation
+      attestations: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: releases-*
+          path: Releases
+          merge-multiple: true
+      - uses: actions/download-artifact@v7
+        with:
+          name: release-notes
+
+      - name: SHA256SUMS
+        run: |
+          cd Releases
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Build provenance
+        uses: actions/attest-build-provenance@v4     # v4 wraps actions/attest; inputs unverified
+        with:
+          subject-path: |
+            Releases/*.exe
+            Releases/*.zip
+            Releases/*.nupkg
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pre=""
+          if [ "${{ needs.prepare.outputs.prerelease }}" = "true" ]; then pre="--prerelease"; fi
+          gh release create "v$VERSION" Releases/* \
+            --title "${{ env.PACK_TITLE }} $VERSION" \
+            --notes-file release-notes.md \
+            --verify-tag $pre
+
+  # ------------------------------------------------------------------- winget
+  winget:
+    needs: [prepare, publish]
+    if: needs.prepare.outputs.prerelease == 'false'
+    runs-on: windows-latest
+    steps:
+      - name: Submit winget update
+        shell: pwsh
+        env:
+          WINGET_PAT: ${{ secrets.WINGET_PAT }}
+        run: |
+          $v = '${{ needs.prepare.outputs.version }}'
+          $base = "https://github.com/${{ github.repository }}/releases/download/v$v"
+          $x64  = "$base/$env:PACK_ID-win-Setup.exe|x64"
+          $arm  = "$base/$env:PACK_ID-win-arm64-Setup.exe|arm64"
+          Invoke-WebRequest https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe
+          .\wingetcreate.exe update $env:PACK_ID --version $v --urls "$x64" "$arm" `
+            --release-notes-url "https://github.com/${{ github.repository }}/releases/tag/v$v" `
+            --submit --token $env:WINGET_PAT

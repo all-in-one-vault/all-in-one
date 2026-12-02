@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>mytool</AssemblyName>               <!-- exe name = command name -->
+    <RootNamespace>MyTool</RootNamespace>
+    <IsAotCompatible>true</IsAotCompatible>           <!-- trim/AOT analyzers on every build -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <OptimizationPreference>Size</OptimizationPreference>  <!-- AOT only -->
+
+    <!-- dotnet tool packaging (skipped for AOT publishes: tools are framework-dependent here) -->
+    <PackAsTool Condition="'$(PublishAot)' != 'true'">true</PackAsTool>
+    <ToolCommandName>mytool</ToolCommandName>
+    <IsPackable>true</IsPackable>
+    <PackageId>YourCompany.MyTool</PackageId>
+    <Description>Find the biggest files under a folder, fast.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>cli;disk;files</PackageTags>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)..\..\artifacts\nupkg</PackageOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" />
+    <PackageReference Include="Spectre.Console" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <InternalsVisibleTo Include="MyTool.Tests" />   <!-- explicit: Directory.Build.targets would add "mytool.Tests" from AssemblyName -->
+  </ItemGroup>
+</Project>

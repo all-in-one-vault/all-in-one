@@ -1,0 +1,47 @@
+appId: uk.example.myelectronapp
+productName: My Electron App
+copyright: © 2026 Your Name
+directories:
+  buildResources: build
+  output: release/${version}
+files:
+  - out/**/*
+  - package.json
+  - "!**/*.map"
+asar: true
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+win:
+  target:
+    - target: nsis
+      arch: [x64, arm64]
+  icon: build/icon.ico
+  artifactName: ${productName}-Setup-${version}-${arch}.${ext}
+  # Signing (pick one), see the Code Signing note:
+  # azureSignOptions:
+  #   publisherName: Your Name
+  #   endpoint: https://weu.codesigning.azure.net
+  #   certificateProfileName: YOUR_PROFILE
+  #   codeSigningAccountName: YOUR_ACCOUNT
+nsis:
+  oneClick: true
+  perMachine: false
+  deleteAppDataOnUninstall: false
+  shortcutName: My Electron App
+mac:
+  target: [dmg, zip]
+  category: public.app-category.productivity
+  hardenedRuntime: true
+linux:
+  target: [AppImage]
+  category: Utility
+publish:
+  provider: github
+  owner: OWNER
+  repo: REPO
+  releaseType: draft

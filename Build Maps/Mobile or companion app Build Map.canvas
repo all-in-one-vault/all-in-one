@@ -1,0 +1,304 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": -260,
+   "width": 1790,
+   "height": 150,
+   "color": "6",
+   "text": "# \ud83d\udcf1 Mobile or companion app\nRead the cards in arrow order, then the side panel. Open any card to read the note.\nStart every build with [[AI Reference Guide]] \u2192 *Every build (read first)*."
+  },
+  {
+   "id": "m0",
+   "type": "file",
+   "file": "Notes/App Development/Choosing an App Stack.md",
+   "x": 0,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#42fa70"
+  },
+  {
+   "id": "m1",
+   "type": "file",
+   "file": "Notes/App Development/Mobile Frameworks.md",
+   "x": 470,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#42fa70"
+  },
+  {
+   "id": "m2",
+   "type": "file",
+   "file": "Notes/App Development/Mobile App Build Walkthrough with Expo.md",
+   "x": 940,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#42fa70"
+  },
+  {
+   "id": "m3",
+   "type": "file",
+   "file": "Notes/App Development/Cross-platform Companion Apps.md",
+   "x": 1410,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#42fa70"
+  },
+  {
+   "id": "m4",
+   "type": "file",
+   "file": "Notes/App Development/Push Notifications and Deep Links.md",
+   "x": 1410,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#42fa70"
+  },
+  {
+   "id": "m5",
+   "type": "file",
+   "file": "Notes/App Development/In-app Purchases and Subscriptions.md",
+   "x": 940,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#42fa70"
+  },
+  {
+   "id": "m6",
+   "type": "file",
+   "file": "Notes/App Development/Offline-first and Sync.md",
+   "x": 470,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#42fa70"
+  },
+  {
+   "id": "m7",
+   "type": "file",
+   "file": "Notes/App Development/Shipping to the App Stores.md",
+   "x": 0,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#42fa70"
+  },
+  {
+   "id": "m8",
+   "type": "file",
+   "file": "Notes/App Development/Store Fees and Alternative Distribution 2026.md",
+   "x": 0,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#42fa70"
+  },
+  {
+   "id": "m9",
+   "type": "file",
+   "file": "Notes/UI Design/Mobile Layout and Navigation.md",
+   "x": 470,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#facc42"
+  },
+  {
+   "id": "m10",
+   "type": "file",
+   "file": "Notes/UI References/Sleek Mobile App UI References.md",
+   "x": 940,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#ccfa42"
+  },
+  {
+   "id": "m11",
+   "type": "file",
+   "file": "Notes/UI References/Mobile App UI References.md",
+   "x": 1410,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#ccfa42"
+  },
+  {
+   "id": "extras",
+   "type": "group",
+   "x": 1910,
+   "y": -60,
+   "width": 730,
+   "height": 1020,
+   "label": "Also useful"
+  },
+  {
+   "id": "x0",
+   "type": "file",
+   "file": "Notes/App Development/Mobile App Build Walkthrough with Flutter.md",
+   "x": 1940,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#42fa70"
+  },
+  {
+   "id": "x1",
+   "type": "file",
+   "file": "Notes/App Development/Mobile Testing in Depth.md",
+   "x": 2290,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#42fa70"
+  },
+  {
+   "id": "x2",
+   "type": "file",
+   "file": "Notes/App Development/Mobile Accessibility and Localisation for Expo and Flutter.md",
+   "x": 1940,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#42fa70"
+  },
+  {
+   "id": "x3",
+   "type": "file",
+   "file": "Notes/App Development/Mobile Ad Monetisation.md",
+   "x": 2290,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#42fa70"
+  },
+  {
+   "id": "x4",
+   "type": "file",
+   "file": "Notes/App Development/Wearables and TV Apps.md",
+   "x": 1940,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#42fa70"
+  },
+  {
+   "id": "x5",
+   "type": "file",
+   "file": "Notes/Languages & Tooling/Kotlin and Swift for Companion Apps.md",
+   "x": 2290,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#9ef0ff"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "m0",
+   "fromSide": "right",
+   "toNode": "m1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "2"
+  },
+  {
+   "id": "e2",
+   "fromNode": "m1",
+   "fromSide": "right",
+   "toNode": "m2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e3",
+   "fromNode": "m2",
+   "fromSide": "right",
+   "toNode": "m3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e4",
+   "fromNode": "m3",
+   "fromSide": "bottom",
+   "toNode": "m4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e5",
+   "fromNode": "m4",
+   "fromSide": "left",
+   "toNode": "m5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e6",
+   "fromNode": "m5",
+   "fromSide": "left",
+   "toNode": "m6",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e7",
+   "fromNode": "m6",
+   "fromSide": "left",
+   "toNode": "m7",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e8",
+   "fromNode": "m7",
+   "fromSide": "bottom",
+   "toNode": "m8",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e9",
+   "fromNode": "m8",
+   "fromSide": "right",
+   "toNode": "m9",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e10",
+   "fromNode": "m9",
+   "fromSide": "right",
+   "toNode": "m10",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e11",
+   "fromNode": "m10",
+   "fromSide": "right",
+   "toNode": "m11",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  }
+ ]
+}

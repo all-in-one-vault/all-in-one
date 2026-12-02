@@ -1,0 +1,142 @@
+{
+ "groups": [
+  {
+   "query": "tag:moc",
+   "color": "#ffffff"
+  },
+  {
+   "query": "file:Home.md",
+   "color": "#ffffff"
+  },
+  {
+   "query": "file:App Building Hub.md",
+   "color": "#ffffff"
+  },
+  {
+   "query": "path:Notes/Roblox Development",
+   "color": "#fa4270"
+  },
+  {
+   "query": "path:Notes/Player & User Psychology",
+   "color": "#fa7042"
+  },
+  {
+   "query": "path:Notes/UI Design",
+   "color": "#facc42"
+  },
+  {
+   "query": "path:Notes/UI References",
+   "color": "#ccfa42"
+  },
+  {
+   "query": "path:Notes/Tools & Assets",
+   "color": "#70fa42"
+  },
+  {
+   "query": "path:Notes/App Development",
+   "color": "#42fa70"
+  },
+  {
+   "query": "path:Notes/Gaming Utility Apps",
+   "color": "#42facc"
+  },
+  {
+   "query": "path:Notes/Desktop App Engineering",
+   "color": "#42ccfa"
+  },
+  {
+   "query": "path:Notes/Security Apps",
+   "color": "#4270fa"
+  },
+  {
+   "query": "path:Notes/App Teardowns",
+   "color": "#7042fa"
+  },
+  {
+   "query": "path:Notes/Selling Apps",
+   "color": "#cc42fa"
+  },
+  {
+   "query": "path:Notes/Software Architecture",
+   "color": "#ff9ecd"
+  },
+  {
+   "query": "path:Notes/Languages & Tooling",
+   "color": "#9ef0ff"
+  },
+  {
+   "query": "path:Notes/Testing & Quality",
+   "color": "#b7ff9e"
+  },
+  {
+   "query": "path:Notes/AI-Powered Apps",
+   "color": "#ffd36e"
+  },
+  {
+   "query": "path:Notes/Backend & Data",
+   "color": "#8fa8ff"
+  },
+  {
+   "query": "path:Notes/Game Engines & Gamedev",
+   "color": "#ff8a5c"
+  },
+  {
+   "query": "path:Notes/Product & Process",
+   "color": "#d6a8ff"
+  },
+  {
+   "query": "path:Notes/App Types Playbook",
+   "color": "#5cffb0"
+  },
+  {
+   "query": "path:Notes/Web Development",
+   "color": "#ff5ce1"
+  },
+  {
+   "query": "path:Notes/AI Build Kit",
+   "color": "#fff1a8"
+  },
+  {
+   "query": "path:Notes/Reference Library",
+   "color": "#ffa8a8"
+  },
+  {
+   "query": "path:Projects",
+   "color": "#5eead4"
+  },
+  {
+   "query": "path:Daily",
+   "color": "#b4a7f5"
+  },
+  {
+   "query": "path:Inbox",
+   "color": "#b4a7f5"
+  }
+ ],
+ "useThemeColors": false,
+ "backgroundColor": "#05040c",
+ "colorNode": "#cfc8ff",
+ "colorTag": "#ff5fd2",
+ "colorAttachment": "#ffd27a",
+ "colorLink": "#2e2858",
+ "colorHighlight": "#fff3b0",
+ "showAttachments": true,
+ "showTags": true,
+ "hideOrphans": false,
+ "nodeSize": 2.2,
+ "tagNodeSize": 1.2,
+ "attachmentNodeSize": 0.9,
+ "linkThickness": 0.5,
+ "nodeShape": "Sphere",
+ "tagShape": "Tetrahedron",
+ "attachmentShape": "Sphere",
+ "showNodeLabels": true,
+ "showLabelsOnHoverOnly": true,
+ "labelTextColorDark": "#ece8ff",
+ "idleRotate": true,
+ "idleRotateSpeed": 2,
+ "zoomOnClick": true,
+ "repelForce": 28,
+ "centerForce": 0.05,
+ "linkForce": 0.01
+}

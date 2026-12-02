@@ -1,0 +1,3 @@
+# pnpm 11+ blocks dependency install scripts unless allowed (`pnpm approve-builds` writes this).
+allowBuilds:
+  esbuild: true

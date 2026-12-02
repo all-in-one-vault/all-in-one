@@ -1,0 +1,335 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": -260,
+   "width": 1790,
+   "height": 150,
+   "color": "6",
+   "text": "# \ud83e\udde0 AI-powered feature or app\nRead the cards in arrow order, then the side panel. Open any card to read the note.\nStart every build with [[AI Reference Guide]] \u2192 *Every build (read first)*."
+  },
+  {
+   "id": "m0",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/AI Feature Ideas Users Love and Hate.md",
+   "x": 0,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "m1",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Choosing Models and Providers.md",
+   "x": 470,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "m2",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Claude API from .NET.md",
+   "x": 940,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "m3",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Claude API from TypeScript.md",
+   "x": 1410,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "m4",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Prompt Engineering for App Features.md",
+   "x": 1410,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "m5",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Structured Outputs and Tool Use.md",
+   "x": 940,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "m6",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Prompt Caching, Batches and Token Counting.md",
+   "x": 470,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "m7",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/UX Patterns for AI Features.md",
+   "x": 0,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "m8",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Keys, Cost Control and Abuse Prevention for Paid Apps.md",
+   "x": 0,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "m9",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Privacy, Safety and Prompt Injection Defences.md",
+   "x": 470,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "m10",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Evaluating AI Features - Evals and Golden Sets.md",
+   "x": 940,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "extras",
+   "type": "group",
+   "x": 1910,
+   "y": -60,
+   "width": 730,
+   "height": 1020,
+   "label": "Also useful"
+  },
+  {
+   "id": "x0",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/RAG - Embeddings, Chunking and Vector Stores.md",
+   "x": 1940,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "x1",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Building Agents - Tool Loop vs Managed Agents vs Agent SDK.md",
+   "x": 2290,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "x2",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Building an MCP Server for Your App.md",
+   "x": 1940,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "x3",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Local and On-Device Models on Windows.md",
+   "x": 2290,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "x4",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/AI Features for Gaming Utilities.md",
+   "x": 1940,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "x5",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Cloud Speech-to-Text and Text-to-Speech Providers.md",
+   "x": 2290,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "x6",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Image Generation for App Assets and User Features.md",
+   "x": 1940,
+   "y": 360,
+   "width": 320,
+   "height": 96,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "x7",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/AI Inside Roblox Games.md",
+   "x": 2290,
+   "y": 360,
+   "width": 320,
+   "height": 96,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "x8",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Fine-Tuning and Distilling Small Local Models.md",
+   "x": 1940,
+   "y": 480,
+   "width": 320,
+   "height": 96,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "x9",
+   "type": "file",
+   "file": "Notes/AI-Powered Apps/Observability and Usage-Cost Reporting for AI Calls.md",
+   "x": 2290,
+   "y": 480,
+   "width": 320,
+   "height": 96,
+   "color": "#ffd36e"
+  },
+  {
+   "id": "x10",
+   "type": "file",
+   "file": "Notes/App Types Playbook/AI Agents and MCP Servers as an App Type Build Guide.md",
+   "x": 1940,
+   "y": 600,
+   "width": 320,
+   "height": 96,
+   "color": "#5cffb0"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "m0",
+   "fromSide": "right",
+   "toNode": "m1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "2"
+  },
+  {
+   "id": "e2",
+   "fromNode": "m1",
+   "fromSide": "right",
+   "toNode": "m2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e3",
+   "fromNode": "m2",
+   "fromSide": "right",
+   "toNode": "m3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e4",
+   "fromNode": "m3",
+   "fromSide": "bottom",
+   "toNode": "m4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e5",
+   "fromNode": "m4",
+   "fromSide": "left",
+   "toNode": "m5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e6",
+   "fromNode": "m5",
+   "fromSide": "left",
+   "toNode": "m6",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e7",
+   "fromNode": "m6",
+   "fromSide": "left",
+   "toNode": "m7",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e8",
+   "fromNode": "m7",
+   "fromSide": "bottom",
+   "toNode": "m8",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e9",
+   "fromNode": "m8",
+   "fromSide": "right",
+   "toNode": "m9",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e10",
+   "fromNode": "m9",
+   "fromSide": "right",
+   "toNode": "m10",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  }
+ ]
+}

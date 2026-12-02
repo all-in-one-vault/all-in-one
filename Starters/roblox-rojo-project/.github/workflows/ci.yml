@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Rokit and pinned tools
+        uses: CompeyDev/setup-rokit@v0.2.1
+
+      - name: Install Wally packages
+        run: wally install
+
+      - name: Sourcemap and package types
+        run: |
+          rojo sourcemap default.project.json --output sourcemap.json
+          wally-package-types --sourcemap sourcemap.json Packages/
+
+      - name: Format check
+        run: stylua --check src tests
+
+      - name: Lint
+        run: selene src
+
+      - name: Type check
+        run: |
+          curl -sSfL -o globalTypes.d.luau https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/main/scripts/globalTypes.d.luau
+          luau-lsp analyze --definitions=globalTypes.d.luau --base-luaurc=.luaurc --sourcemap=sourcemap.json --ignore="Packages/**" src
+
+      - name: Unit tests (Lune)
+        run: lune run tests/economy.spec
+
+      - name: Build place
+        run: rojo build default.project.json --output build/game.rbxl
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: place
+          path: build/game.rbxl

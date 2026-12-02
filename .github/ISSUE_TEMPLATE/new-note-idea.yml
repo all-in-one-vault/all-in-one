@@ -1,0 +1,21 @@
+name: New note idea
+description: A topic the vault should cover
+labels: [new-note]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section it fits
+      options: [Roblox, Discord bots / App types, Web, Mobile / App development, Desktop, Game dev, AI-powered apps, Backend & data, Security, Testing, Product & process, Selling, UI design, Other / not sure]
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it help you build?
+    validations:
+      required: true

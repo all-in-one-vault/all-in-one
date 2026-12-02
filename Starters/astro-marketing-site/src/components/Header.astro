@@ -1,0 +1,30 @@
+---
+import { PUBLIC_APP_URL } from "astro:env/client";
+import { NAV, SITE } from "@/consts";
+const path = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3" aria-label="Main">
+    <a href="/" class="flex items-center gap-2 font-semibold">
+      <img src="/favicon.svg" alt="" width="24" height="24" />
+      {SITE.name}
+    </a>
+    <ul class="hidden items-center gap-6 text-sm md:flex">
+      {NAV.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={["hover:text-brand-600", path.startsWith(item.href) && "text-brand-600"]}
+            aria-current={path.startsWith(item.href) ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a href={PUBLIC_APP_URL} class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">
+      Download
+    </a>
+  </nav>
+</header>

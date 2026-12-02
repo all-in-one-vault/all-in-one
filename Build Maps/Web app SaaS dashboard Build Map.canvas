@@ -1,0 +1,254 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": -260,
+   "width": 1790,
+   "height": 150,
+   "color": "6",
+   "text": "# \ud83e\uddea Web app / SaaS / dashboard\nRead the cards in arrow order, then the side panel. Open any card to read the note.\nStart every build with [[AI Reference Guide]] \u2192 *Every build (read first)*."
+  },
+  {
+   "id": "m0",
+   "type": "file",
+   "file": "Notes/Web Development/Choosing a Web Stack in 2026.md",
+   "x": 0,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m1",
+   "type": "file",
+   "file": "Notes/Web Development/TypeScript and React Patterns for Websites.md",
+   "x": 470,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m2",
+   "type": "file",
+   "file": "Notes/Web Development/Data Fetching and State on the Web.md",
+   "x": 940,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m3",
+   "type": "file",
+   "file": "Notes/Web Development/Forms and Validation with React Hook Form and Zod.md",
+   "x": 1410,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m4",
+   "type": "file",
+   "file": "Notes/Web Development/Web Auth - Sessions, Better Auth, Clerk and Passkeys.md",
+   "x": 1410,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m5",
+   "type": "file",
+   "file": "Notes/Backend & Data/Choosing a Backend as a Solo Dev.md",
+   "x": 940,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "m6",
+   "type": "file",
+   "file": "Notes/Backend & Data/Databases SQL Engines and NoSQL.md",
+   "x": 470,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "m7",
+   "type": "file",
+   "file": "Notes/Web Development/Web Security - OWASP Top 10 2025, CSP and Headers.md",
+   "x": 0,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ff5ce1"
+  },
+  {
+   "id": "m8",
+   "type": "file",
+   "file": "Notes/Backend & Data/API Security Hardening Checklist.md",
+   "x": 0,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#8fa8ff"
+  },
+  {
+   "id": "m9",
+   "type": "file",
+   "file": "Notes/Testing & Quality/End-to-End Web Testing with Playwright.md",
+   "x": 470,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#b7ff9e"
+  },
+  {
+   "id": "m10",
+   "type": "file",
+   "file": "Notes/UI References/Sleek SaaS and Web App UI References.md",
+   "x": 940,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#ccfa42"
+  },
+  {
+   "id": "m11",
+   "type": "file",
+   "file": "Notes/UI References/Dashboard and Settings Screen References.md",
+   "x": 1410,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#ccfa42"
+  },
+  {
+   "id": "extras",
+   "type": "group",
+   "x": 1910,
+   "y": -60,
+   "width": 730,
+   "height": 1020,
+   "label": "Also useful"
+  },
+  {
+   "id": "x0",
+   "type": "file",
+   "file": "Notes/Web Development/PWAs and Installable Web Apps.md",
+   "x": 1940,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#ff5ce1"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "m0",
+   "fromSide": "right",
+   "toNode": "m1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "2"
+  },
+  {
+   "id": "e2",
+   "fromNode": "m1",
+   "fromSide": "right",
+   "toNode": "m2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e3",
+   "fromNode": "m2",
+   "fromSide": "right",
+   "toNode": "m3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e4",
+   "fromNode": "m3",
+   "fromSide": "bottom",
+   "toNode": "m4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e5",
+   "fromNode": "m4",
+   "fromSide": "left",
+   "toNode": "m5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e6",
+   "fromNode": "m5",
+   "fromSide": "left",
+   "toNode": "m6",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e7",
+   "fromNode": "m6",
+   "fromSide": "left",
+   "toNode": "m7",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e8",
+   "fromNode": "m7",
+   "fromSide": "bottom",
+   "toNode": "m8",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e9",
+   "fromNode": "m8",
+   "fromSide": "right",
+   "toNode": "m9",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e10",
+   "fromNode": "m9",
+   "fromSide": "right",
+   "toNode": "m10",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e11",
+   "fromNode": "m10",
+   "fromSide": "right",
+   "toNode": "m11",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  }
+ ]
+}

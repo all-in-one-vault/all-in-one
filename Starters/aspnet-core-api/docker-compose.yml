@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql          # Postgres 18+: mount here, NOT /var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"               # local tools only; never expose the DB publicly
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build:
+      context: .
+      target: migrator
+    command: ["--connection", "Host=db;Database=app;Username=app;Password=${POSTGRES_PASSWORD}"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      target: final
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"     # trust X-Forwarded-* from your reverse proxy
+      ConnectionStrings__Default: "Host=db;Database=app;Username=app;Password=${POSTGRES_PASSWORD}"
+      Authentication__Schemes__Bearer__Authority: ${AUTH_AUTHORITY}
+      Authentication__Schemes__Bearer__ValidAudiences__0: ${AUTH_AUDIENCE}
+    ports:
+      - "127.0.0.1:8080:8080"                         # put Caddy/Traefik in front for TLS
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  pgdata:

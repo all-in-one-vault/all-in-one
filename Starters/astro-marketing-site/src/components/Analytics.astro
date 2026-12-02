@@ -1,0 +1,16 @@
+---
+import { PUBLIC_CF_BEACON_TOKEN, PUBLIC_PLAUSIBLE_DOMAIN } from "astro:env/client";
+const isProd = import.meta.env.PROD;
+---
+
+{isProd && PUBLIC_PLAUSIBLE_DOMAIN && (
+  <script is:inline defer data-domain={PUBLIC_PLAUSIBLE_DOMAIN} src="https://plausible.io/js/script.js"></script>
+)}
+{isProd && PUBLIC_CF_BEACON_TOKEN && (
+  <script
+    is:inline
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={JSON.stringify({ token: PUBLIC_CF_BEACON_TOKEN })}
+  ></script>
+)}

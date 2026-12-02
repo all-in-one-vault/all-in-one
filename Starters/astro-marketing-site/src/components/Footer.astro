@@ -1,0 +1,16 @@
+---
+import { SITE } from "@/consts";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-200 py-10 text-sm text-slate-500 dark:border-slate-800">
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-6 sm:flex-row sm:justify-between">
+    <p>© {year} {SITE.name}.</p>
+    <ul class="flex gap-6">
+      <li><a href="/docs" class="hover:text-slate-900 dark:hover:text-white">Docs</a></li>
+      <li><a href="/blog" class="hover:text-slate-900 dark:hover:text-white">Blog</a></li>
+      <li><a href="/privacy" class="hover:text-slate-900 dark:hover:text-white">Privacy</a></li>
+      <li><a href="/rss.xml" class="hover:text-slate-900 dark:hover:text-white">RSS</a></li>
+    </ul>
+  </div>
+</footer>

@@ -1,0 +1,197 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": -260,
+   "width": 1790,
+   "height": 150,
+   "color": "6",
+   "text": "# \u2328\ufe0f CLI tool or script\nRead the cards in arrow order, then the side panel. Open any card to read the note.\nStart every build with [[AI Reference Guide]] \u2192 *Every build (read first)*."
+  },
+  {
+   "id": "m0",
+   "type": "file",
+   "file": "Notes/Languages & Tooling/Language Picker for App Makers.md",
+   "x": 0,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#9ef0ff"
+  },
+  {
+   "id": "m1",
+   "type": "file",
+   "file": "Notes/App Types Playbook/CLI Tools Build Guide.md",
+   "x": 470,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m2",
+   "type": "file",
+   "file": "Notes/Languages & Tooling/Go for Tools and CLIs.md",
+   "x": 940,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#9ef0ff"
+  },
+  {
+   "id": "m3",
+   "type": "file",
+   "file": "Notes/Languages & Tooling/Python for Tools and Automation.md",
+   "x": 1410,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#9ef0ff"
+  },
+  {
+   "id": "m4",
+   "type": "file",
+   "file": "Notes/Languages & Tooling/Rust for App Developers.md",
+   "x": 1410,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#9ef0ff"
+  },
+  {
+   "id": "m5",
+   "type": "file",
+   "file": "Notes/App Types Playbook/Automation Scripts and When to Graduate.md",
+   "x": 940,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m6",
+   "type": "file",
+   "file": "Notes/Languages & Tooling/Package Managers and Build Tools.md",
+   "x": 470,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#9ef0ff"
+  },
+  {
+   "id": "m7",
+   "type": "file",
+   "file": "Notes/Languages & Tooling/Terminal and PowerShell Productivity.md",
+   "x": 0,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#9ef0ff"
+  },
+  {
+   "id": "m8",
+   "type": "file",
+   "file": "Notes/Languages & Tooling/Test Runners per Language Compared.md",
+   "x": 0,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#9ef0ff"
+  },
+  {
+   "id": "m9",
+   "type": "file",
+   "file": "Notes/Languages & Tooling/Docker and Dev Containers for Local Development.md",
+   "x": 470,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#9ef0ff"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "m0",
+   "fromSide": "right",
+   "toNode": "m1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "2"
+  },
+  {
+   "id": "e2",
+   "fromNode": "m1",
+   "fromSide": "right",
+   "toNode": "m2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e3",
+   "fromNode": "m2",
+   "fromSide": "right",
+   "toNode": "m3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e4",
+   "fromNode": "m3",
+   "fromSide": "bottom",
+   "toNode": "m4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e5",
+   "fromNode": "m4",
+   "fromSide": "left",
+   "toNode": "m5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e6",
+   "fromNode": "m5",
+   "fromSide": "left",
+   "toNode": "m6",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e7",
+   "fromNode": "m6",
+   "fromSide": "left",
+   "toNode": "m7",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e8",
+   "fromNode": "m7",
+   "fromSide": "bottom",
+   "toNode": "m8",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e9",
+   "fromNode": "m8",
+   "fromSide": "right",
+   "toNode": "m9",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  }
+ ]
+}

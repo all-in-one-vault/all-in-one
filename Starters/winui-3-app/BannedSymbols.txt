@@ -1,0 +1,8 @@
+P:System.DateTime.Now;Use TimeProvider.GetLocalNow() so tests can control time
+P:System.DateTime.UtcNow;Use TimeProvider.GetUtcNow()
+M:System.Threading.Tasks.Task.Wait;Await it; Wait() deadlocks UI threads
+P:System.Threading.Tasks.Task`1.Result;Await it; .Result deadlocks UI threads
+M:System.Random.#ctor;Use Random.Shared for non-security, RandomNumberGenerator for secrets
+M:System.Random.#ctor(System.Int32);Use Random.Shared for non-security, RandomNumberGenerator for secrets
+M:System.GC.Collect;Don't force collections
+T:Newtonsoft.Json.JsonConvert;Use System.Text.Json

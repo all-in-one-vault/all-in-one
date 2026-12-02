@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import ArticleLayout from "@/layouts/ArticleLayout.astro";
+
+export const getStaticPaths = (async () => {
+  const docs = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
+  return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc, all: docs } }));
+}) satisfies GetStaticPaths;
+
+const { doc, all } = Astro.props;
+const { Content, headings } = await render(doc);
+
+const sections = Map.groupBy(all, (d) => d.data.section);
+---
+
+<ArticleLayout title={doc.data.title} description={doc.data.description} headings={headings} type="website">
+  <nav slot="sidebar" aria-label="Docs" class="space-y-6 text-sm">
+    {[...sections].map(([section, pages]) => (
+      <div>
+        <p class="mb-2 font-semibold">{section}</p>
+        <ul class="space-y-1">
+          {pages.map((p) => (
+            <li>
+              <a
+                href={`/docs/${p.id}`}
+                aria-current={p.id === doc.id ? "page" : undefined}
+                class:list={["block hover:text-brand-600", p.id === doc.id ? "font-medium text-brand-600" : "text-slate-600 dark:text-slate-400"]}
+              >
+                {p.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </nav>
+  <Content />
+</ArticleLayout>

@@ -1,0 +1,205 @@
+{
+  "collapse-filter": true,
+  "search": "-file:\"AI Index\"",
+  "showTags": true,
+  "showAttachments": true,
+  "hideUnresolved": true,
+  "showOrphans": true,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "file:Home OR file:\"App Building Hub\" OR file:\"AI Reference Guide\" OR file:\"Note Standard - AI Reference Format\" OR tag:#moc",
+      "color": {
+        "a": 1,
+        "rgb": 16777215
+      }
+    },
+    {
+      "query": "path:\"Notes/Roblox Development\"",
+      "color": {
+        "a": 1,
+        "rgb": 16401008
+      }
+    },
+    {
+      "query": "path:\"Notes/Player & User Psychology\"",
+      "color": {
+        "a": 1,
+        "rgb": 16412738
+      }
+    },
+    {
+      "query": "path:\"Notes/UI Design\"",
+      "color": {
+        "a": 1,
+        "rgb": 16436290
+      }
+    },
+    {
+      "query": "path:\"Notes/UI References\"",
+      "color": {
+        "a": 1,
+        "rgb": 13433410
+      }
+    },
+    {
+      "query": "path:\"Notes/Tools & Assets\"",
+      "color": {
+        "a": 1,
+        "rgb": 7404098
+      }
+    },
+    {
+      "query": "path:\"Notes/App Development\"",
+      "color": {
+        "a": 1,
+        "rgb": 4389488
+      }
+    },
+    {
+      "query": "path:\"Notes/Gaming Utility Apps\"",
+      "color": {
+        "a": 1,
+        "rgb": 4389580
+      }
+    },
+    {
+      "query": "path:\"Notes/Desktop App Engineering\"",
+      "color": {
+        "a": 1,
+        "rgb": 4377850
+      }
+    },
+    {
+      "query": "path:\"Notes/Security Apps\"",
+      "color": {
+        "a": 1,
+        "rgb": 4354298
+      }
+    },
+    {
+      "query": "path:\"Notes/App Teardowns\"",
+      "color": {
+        "a": 1,
+        "rgb": 7357178
+      }
+    },
+    {
+      "query": "path:\"Notes/Selling Apps\"",
+      "color": {
+        "a": 1,
+        "rgb": 13386490
+      }
+    },
+    {
+      "query": "path:\"Notes/Software Architecture\"",
+      "color": {
+        "a": 1,
+        "rgb": 16752333
+      }
+    },
+    {
+      "query": "path:\"Notes/Languages & Tooling\"",
+      "color": {
+        "a": 1,
+        "rgb": 10416383
+      }
+    },
+    {
+      "query": "path:\"Notes/Testing & Quality\"",
+      "color": {
+        "a": 1,
+        "rgb": 12058526
+      }
+    },
+    {
+      "query": "path:\"Notes/AI-Powered Apps\"",
+      "color": {
+        "a": 1,
+        "rgb": 16765806
+      }
+    },
+    {
+      "query": "path:\"Notes/Backend & Data\"",
+      "color": {
+        "a": 1,
+        "rgb": 9414911
+      }
+    },
+    {
+      "query": "path:\"Notes/Game Engines & Gamedev\"",
+      "color": {
+        "a": 1,
+        "rgb": 16747100
+      }
+    },
+    {
+      "query": "path:\"Notes/Product & Process\"",
+      "color": {
+        "a": 1,
+        "rgb": 14067967
+      }
+    },
+    {
+      "query": "path:\"Notes/App Types Playbook\"",
+      "color": {
+        "a": 1,
+        "rgb": 6094768
+      }
+    },
+    {
+      "query": "path:\"Notes/Web Development\"",
+      "color": {
+        "a": 1,
+        "rgb": 16735457
+      }
+    },
+    {
+      "query": "path:\"Notes/AI Build Kit\"",
+      "color": {
+        "a": 1,
+        "rgb": 16773544
+      }
+    },
+    {
+      "query": "path:\"Notes/Reference Library\"",
+      "color": {
+        "a": 1,
+        "rgb": 16754856
+      }
+    },
+    {
+      "query": "path:Projects",
+      "color": {
+        "a": 1,
+        "rgb": 6220500
+      }
+    },
+    {
+      "query": "path:Attachments",
+      "color": {
+        "a": 1,
+        "rgb": 16765562
+      }
+    },
+    {
+      "query": "path:Daily OR path:Inbox OR file:\"About Me\"",
+      "color": {
+        "a": 1,
+        "rgb": 11839477
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0.3,
+  "nodeSizeMultiplier": 0.45,
+  "lineSizeMultiplier": 0.7,
+  "collapse-forces": true,
+  "centerStrength": 0.4,
+  "repelStrength": 12,
+  "linkStrength": 0.8,
+  "linkDistance": 420,
+  "scale": 0.04231590074180854,
+  "close": true
+}

@@ -1,0 +1,372 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": -260,
+   "width": 1790,
+   "height": 150,
+   "color": "6",
+   "text": "# \ud83d\udda5\ufe0f Windows desktop app or utility (tray tool, settings app, productivity tool)\nRead the cards in arrow order, then the side panel. Open any card to read the note.\nStart every build with [[AI Reference Guide]] \u2192 *Every build (read first)*."
+  },
+  {
+   "id": "m0",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/Windows Desktop Stack Picks.md",
+   "x": 0,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "m1",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/Desktop Starter Template.md",
+   "x": 470,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "m2",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/MVVM and Dependency Injection.md",
+   "x": 940,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "m3",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/Tray Startup Single Instance and Hotkeys.md",
+   "x": 1410,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "m4",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/Notifications Settings Logging and System Integration.md",
+   "x": 1410,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "m5",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/Local Data Storage and Encryption.md",
+   "x": 940,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "m6",
+   "type": "file",
+   "file": "Notes/UI Design/App Layout Patterns - Dashboards, Settings and Tray Popups.md",
+   "x": 470,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#facc42"
+  },
+  {
+   "id": "m7",
+   "type": "file",
+   "file": "Notes/UI References/Sleek Desktop App UI References.md",
+   "x": 0,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#ccfa42"
+  },
+  {
+   "id": "m8",
+   "type": "file",
+   "file": "Notes/UI References/Desktop and Tray App UI References.md",
+   "x": 0,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#ccfa42"
+  },
+  {
+   "id": "m9",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/Packaging and Installers.md",
+   "x": 470,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "m10",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/Auto-Update Options.md",
+   "x": 940,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "m11",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/Code Signing and SmartScreen.md",
+   "x": 1410,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "m12",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/Antivirus False Positives.md",
+   "x": 1410,
+   "y": 1020,
+   "width": 380,
+   "height": 230,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "m13",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/Desktop App Release Checklist.md",
+   "x": 940,
+   "y": 1020,
+   "width": 380,
+   "height": 230,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "extras",
+   "type": "group",
+   "x": 1910,
+   "y": -60,
+   "width": 730,
+   "height": 1360,
+   "label": "Also useful"
+  },
+  {
+   "id": "x0",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/From Zero to Shipped Walkthrough.md",
+   "x": 1940,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "x1",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/Window Management for Desktop Apps.md",
+   "x": 2290,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "x2",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/Logging and Telemetry for Desktop Apps.md",
+   "x": 1940,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "x3",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/Performance and Startup Time for Desktop Apps.md",
+   "x": 2290,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "x4",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/In-App Licensing Engineering.md",
+   "x": 1940,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "x5",
+   "type": "file",
+   "file": "Notes/Desktop App Engineering/Windows on ARM64 for Desktop Apps.md",
+   "x": 2290,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#42ccfa"
+  },
+  {
+   "id": "x6",
+   "type": "file",
+   "file": "Notes/Software Architecture/Composition Roots and Dependency Injection Design.md",
+   "x": 1940,
+   "y": 360,
+   "width": 320,
+   "height": 96,
+   "color": "#ff9ecd"
+  },
+  {
+   "id": "x7",
+   "type": "file",
+   "file": "Notes/Software Architecture/Multi-Process Desktop Architecture.md",
+   "x": 2290,
+   "y": 360,
+   "width": 320,
+   "height": 96,
+   "color": "#ff9ecd"
+  },
+  {
+   "id": "x8",
+   "type": "file",
+   "file": "Notes/Software Architecture/Caching Architecture for Desktop Apps.md",
+   "x": 1940,
+   "y": 480,
+   "width": 320,
+   "height": 96,
+   "color": "#ff9ecd"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "m0",
+   "fromSide": "right",
+   "toNode": "m1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "2"
+  },
+  {
+   "id": "e2",
+   "fromNode": "m1",
+   "fromSide": "right",
+   "toNode": "m2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e3",
+   "fromNode": "m2",
+   "fromSide": "right",
+   "toNode": "m3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e4",
+   "fromNode": "m3",
+   "fromSide": "bottom",
+   "toNode": "m4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e5",
+   "fromNode": "m4",
+   "fromSide": "left",
+   "toNode": "m5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e6",
+   "fromNode": "m5",
+   "fromSide": "left",
+   "toNode": "m6",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e7",
+   "fromNode": "m6",
+   "fromSide": "left",
+   "toNode": "m7",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e8",
+   "fromNode": "m7",
+   "fromSide": "bottom",
+   "toNode": "m8",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e9",
+   "fromNode": "m8",
+   "fromSide": "right",
+   "toNode": "m9",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e10",
+   "fromNode": "m9",
+   "fromSide": "right",
+   "toNode": "m10",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e11",
+   "fromNode": "m10",
+   "fromSide": "right",
+   "toNode": "m11",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e12",
+   "fromNode": "m11",
+   "fromSide": "bottom",
+   "toNode": "m12",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e13",
+   "fromNode": "m12",
+   "fromSide": "left",
+   "toNode": "m13",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  }
+ ]
+}

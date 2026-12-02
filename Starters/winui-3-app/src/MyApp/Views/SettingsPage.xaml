@@ -1,0 +1,21 @@
+<Page x:Class="MyApp.Views.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer>
+    <StackPanel Padding="{StaticResource PagePadding}" Spacing="12" MaxWidth="720" HorizontalAlignment="Left">
+      <TextBlock Text="Settings" Style="{StaticResource TitleTextBlockStyle}" />
+
+      <Border Padding="16" CornerRadius="8"
+              Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+              BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+        <RadioButtons Header="App theme" SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}">
+          <x:String>Use system setting</x:String>
+          <x:String>Light</x:String>
+          <x:String>Dark</x:String>
+        </RadioButtons>
+      </Border>
+
+      <TextBlock Text="{x:Bind ViewModel.VersionText}" Opacity="0.7" />
+    </StackPanel>
+  </ScrollViewer>
+</Page>

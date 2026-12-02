@@ -1,0 +1,216 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": -260,
+   "width": 1790,
+   "height": 150,
+   "color": "6",
+   "text": "# \ud83e\ude9f Desktop customisation (overlay, widget, wallpaper, clipboard, capture, file tool)\nRead the cards in arrow order, then the side panel. Open any card to read the note.\nStart every build with [[AI Reference Guide]] \u2192 *Every build (read first)*."
+  },
+  {
+   "id": "m0",
+   "type": "file",
+   "file": "Notes/App Types Playbook/Overlays, Widgets and Desktop Skins Build Guide.md",
+   "x": 0,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m1",
+   "type": "file",
+   "file": "Notes/App Types Playbook/Wallpaper and Desktop Customisation Apps Build Guide.md",
+   "x": 470,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m2",
+   "type": "file",
+   "file": "Notes/App Types Playbook/Clipboard Managers Build Guide.md",
+   "x": 940,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m3",
+   "type": "file",
+   "file": "Notes/App Types Playbook/Screen Capture and Recording Tools Build Guide.md",
+   "x": 1410,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m4",
+   "type": "file",
+   "file": "Notes/App Types Playbook/File Utilities Build Guide.md",
+   "x": 1410,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m5",
+   "type": "file",
+   "file": "Notes/App Types Playbook/Steam Tools Build Guide.md",
+   "x": 940,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m6",
+   "type": "file",
+   "file": "Notes/App Types Playbook/Game-Adjacent Tools Build Guide.md",
+   "x": 470,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m7",
+   "type": "file",
+   "file": "Notes/App Types Playbook/System Monitors and Hardware Tools Build Guide.md",
+   "x": 0,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m8",
+   "type": "file",
+   "file": "Notes/App Types Playbook/Windows Services Build Guide.md",
+   "x": 0,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m9",
+   "type": "file",
+   "file": "Notes/App Types Playbook/Game Mods and Modding Tools Build Guide.md",
+   "x": 470,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  },
+  {
+   "id": "m10",
+   "type": "file",
+   "file": "Notes/App Types Playbook/Mac and Linux Versions of Desktop Tools.md",
+   "x": 940,
+   "y": 680,
+   "width": 380,
+   "height": 230,
+   "color": "#5cffb0"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "m0",
+   "fromSide": "right",
+   "toNode": "m1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "2"
+  },
+  {
+   "id": "e2",
+   "fromNode": "m1",
+   "fromSide": "right",
+   "toNode": "m2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e3",
+   "fromNode": "m2",
+   "fromSide": "right",
+   "toNode": "m3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e4",
+   "fromNode": "m3",
+   "fromSide": "bottom",
+   "toNode": "m4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e5",
+   "fromNode": "m4",
+   "fromSide": "left",
+   "toNode": "m5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e6",
+   "fromNode": "m5",
+   "fromSide": "left",
+   "toNode": "m6",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e7",
+   "fromNode": "m6",
+   "fromSide": "left",
+   "toNode": "m7",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e8",
+   "fromNode": "m7",
+   "fromSide": "bottom",
+   "toNode": "m8",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e9",
+   "fromNode": "m8",
+   "fromSide": "right",
+   "toNode": "m9",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e10",
+   "fromNode": "m9",
+   "fromSide": "right",
+   "toNode": "m10",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  }
+ ]
+}

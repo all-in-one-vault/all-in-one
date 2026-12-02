@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- tests/Directory.Build.props turns this off, but IDE0005 in the build needs it
+         (else "EnableGenerateDocumentationFile" error in Release). CS1591 is already silenced. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MyApp.Core\MyApp.Core.csproj" />
+  </ItemGroup>
+</Project>

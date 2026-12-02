@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Focus timer settings</title>
+    <!-- Elgato's property-inspector web components; check the current release URL in the SDK docs. -->
+    <script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+  </head>
+  <body>
+    <sdpi-item label="Minutes">
+      <sdpi-range setting="minutes" min="1" max="120" step="1" default="25" showlabels></sdpi-range>
+    </sdpi-item>
+    <sdpi-item label="Tip">
+      <p>Press to start or pause. Hold for one second to reset.</p>
+    </sdpi-item>
+  </body>
+</html>

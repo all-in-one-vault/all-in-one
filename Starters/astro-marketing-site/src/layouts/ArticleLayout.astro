@@ -1,0 +1,46 @@
+---
+import type { MarkdownHeading } from "astro";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  headings: MarkdownHeading[];
+  publishedTime?: Date;
+  image?: string;
+  type?: "website" | "article";
+}
+const { title, description, headings, publishedTime, image, type = "article" } = Astro.props;
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout title={title} description={description} image={image} type={type} publishedTime={publishedTime}>
+  <div class="mx-auto grid max-w-6xl gap-10 px-6 py-12 lg:grid-cols-[14rem_1fr_12rem]">
+    <aside class="hidden lg:block">
+      <slot name="sidebar" />
+    </aside>
+    <article class="prose prose-slate max-w-none dark:prose-invert">
+      <h1>{title}</h1>
+      {publishedTime && (
+        <p class="text-sm text-slate-500">
+          <time datetime={publishedTime.toISOString()}>
+            {publishedTime.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+          </time>
+        </p>
+      )}
+      <slot />
+    </article>
+    {toc.length > 0 && (
+      <nav aria-label="On this page" class="hidden text-sm lg:block">
+        <p class="mb-2 font-semibold">On this page</p>
+        <ul class="space-y-1">
+          {toc.map((h) => (
+            <li class:list={[h.depth === 3 && "pl-3"]}>
+              <a href={`#${h.slug}`} class="text-slate-500 hover:text-brand-600">{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+</BaseLayout>

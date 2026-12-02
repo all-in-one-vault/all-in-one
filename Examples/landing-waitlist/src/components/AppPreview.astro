@@ -1,0 +1,38 @@
+---
+// A static HTML mock of the (example) product, used instead of a screenshot so it stays crisp and themed.
+const days = [
+  { day: "Mon", load: 3, tasks: ["Ship invoice export", "Reply to Sam"] },
+  { day: "Tue", load: 2, tasks: ["Design review"] },
+  { day: "Wed", load: 4, tasks: ["Write release notes", "Gym", "Fix login bug"] },
+  { day: "Thu", load: 1, tasks: ["Plan Q1"] },
+  { day: "Fri", load: 2, tasks: ["Demo day prep", "Inbox zero"] },
+];
+---
+
+<div class="card overflow-hidden shadow-[var(--shadow-pop)]" role="img" aria-label="Preview of the Orbitask week view: five day columns with tasks and a balanced workload bar">
+  <div class="flex items-center gap-2 border-b border-line px-4 py-3">
+    <span class="size-2.5 rounded-full bg-line-strong"></span>
+    <span class="size-2.5 rounded-full bg-line-strong"></span>
+    <span class="size-2.5 rounded-full bg-line-strong"></span>
+    <span class="ml-3 text-xs font-medium text-muted">This week · 12 tasks · 9.5 h planned</span>
+    <kbd class="ml-auto hidden rounded border border-line px-1.5 py-0.5 font-sans text-[11px] text-muted sm:inline">Ctrl K</kbd>
+  </div>
+  <div class="grid grid-cols-3 gap-px bg-line sm:grid-cols-5">
+    {days.map((d, i) => (
+      <div class:list={["min-h-48 flex-col gap-2 bg-panel p-2.5 sm:p-3", i > 2 ? "hidden sm:flex" : "flex"]}>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold">{d.day}</span>
+          <span class="text-[11px] tabular-nums text-muted">{d.load}h</span>
+        </div>
+        <div class="h-1 overflow-hidden rounded-full bg-subtle">
+          <div class="h-full rounded-full bg-accent" style={`width:${d.load * 22}%`}></div>
+        </div>
+        {d.tasks.map((t, j) => (
+          <div class:list={["rounded-md border border-line px-2 py-1.5 text-[11px] leading-snug sm:text-xs", j === 0 && d.day === "Wed" ? "bg-accent/10 border-accent/40" : "bg-canvas"]}>
+            {t}
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

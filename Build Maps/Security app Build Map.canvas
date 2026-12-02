@@ -1,0 +1,248 @@
+{
+ "nodes": [
+  {
+   "id": "title",
+   "type": "text",
+   "x": 0,
+   "y": -260,
+   "width": 1790,
+   "height": 150,
+   "color": "6",
+   "text": "# \ud83d\udd10 Security app (authenticator, encryption tool, password manager)\nRead the cards in arrow order, then the side panel. Open any card to read the note.\nStart every build with [[AI Reference Guide]] \u2192 *Every build (read first)*."
+  },
+  {
+   "id": "m0",
+   "type": "file",
+   "file": "Notes/Security Apps/Password Manager Architecture.md",
+   "x": 0,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#4270fa"
+  },
+  {
+   "id": "m1",
+   "type": "file",
+   "file": "Notes/Security Apps/Crypto Libraries - Don't Roll Your Own.md",
+   "x": 470,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#4270fa"
+  },
+  {
+   "id": "m2",
+   "type": "file",
+   "file": "Notes/Security Apps/Vault Formats and Import-Export.md",
+   "x": 940,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#4270fa"
+  },
+  {
+   "id": "m3",
+   "type": "file",
+   "file": "Notes/Security Apps/Desktop Hardening - Memory, Clipboard, Lock and Unlock.md",
+   "x": 1410,
+   "y": 0,
+   "width": 380,
+   "height": 230,
+   "color": "#4270fa"
+  },
+  {
+   "id": "m4",
+   "type": "file",
+   "file": "Notes/Security Apps/Secure Clipboard and Auto-Clear.md",
+   "x": 1410,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#4270fa"
+  },
+  {
+   "id": "m5",
+   "type": "file",
+   "file": "Notes/Security Apps/Breach Checking with HIBP k-Anonymity.md",
+   "x": 940,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#4270fa"
+  },
+  {
+   "id": "m6",
+   "type": "file",
+   "file": "Notes/Security Apps/Security Mistakes, Incidents and Threat Model.md",
+   "x": 470,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#4270fa"
+  },
+  {
+   "id": "m7",
+   "type": "file",
+   "file": "Notes/Security Apps/Security Code Review Checklist - Apps That Hold Secrets.md",
+   "x": 0,
+   "y": 340,
+   "width": 380,
+   "height": 230,
+   "color": "#4270fa"
+  },
+  {
+   "id": "extras",
+   "type": "group",
+   "x": 1910,
+   "y": -60,
+   "width": 730,
+   "height": 680,
+   "label": "Also useful"
+  },
+  {
+   "id": "x0",
+   "type": "file",
+   "file": "Notes/Security Apps/Encrypted Vault Build Walkthrough - Vault v1 Spec.md",
+   "x": 1940,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#4270fa"
+  },
+  {
+   "id": "x1",
+   "type": "file",
+   "file": "Notes/Security Apps/TOTP Authenticator Build Guide.md",
+   "x": 2290,
+   "y": 0,
+   "width": 320,
+   "height": 96,
+   "color": "#4270fa"
+  },
+  {
+   "id": "x2",
+   "type": "file",
+   "file": "Notes/Security Apps/Other Security and Privacy App Ideas.md",
+   "x": 1940,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#4270fa"
+  },
+  {
+   "id": "x3",
+   "type": "file",
+   "file": "Notes/Security Apps/Server Sync Design for End-to-End Encrypted Apps.md",
+   "x": 2290,
+   "y": 120,
+   "width": 320,
+   "height": 96,
+   "color": "#4270fa"
+  },
+  {
+   "id": "x4",
+   "type": "file",
+   "file": "Notes/Security Apps/Hardware Key Unlock.md",
+   "x": 1940,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#4270fa"
+  },
+  {
+   "id": "x5",
+   "type": "file",
+   "file": "Notes/Security Apps/Mobile and macOS Client Hardening.md",
+   "x": 2290,
+   "y": 240,
+   "width": 320,
+   "height": 96,
+   "color": "#4270fa"
+  },
+  {
+   "id": "x6",
+   "type": "file",
+   "file": "Notes/Security Apps/Fuzzing the Vault Parser.md",
+   "x": 1940,
+   "y": 360,
+   "width": 320,
+   "height": 96,
+   "color": "#4270fa"
+  },
+  {
+   "id": "x7",
+   "type": "file",
+   "file": "Notes/Security Apps/Security Audit Worked Example.md",
+   "x": 2290,
+   "y": 360,
+   "width": 320,
+   "height": 96,
+   "color": "#4270fa"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "fromNode": "m0",
+   "fromSide": "right",
+   "toNode": "m1",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": "2"
+  },
+  {
+   "id": "e2",
+   "fromNode": "m1",
+   "fromSide": "right",
+   "toNode": "m2",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e3",
+   "fromNode": "m2",
+   "fromSide": "right",
+   "toNode": "m3",
+   "toSide": "left",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e4",
+   "fromNode": "m3",
+   "fromSide": "bottom",
+   "toNode": "m4",
+   "toSide": "top",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e5",
+   "fromNode": "m4",
+   "fromSide": "left",
+   "toNode": "m5",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e6",
+   "fromNode": "m5",
+   "fromSide": "left",
+   "toNode": "m6",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  },
+  {
+   "id": "e7",
+   "fromNode": "m6",
+   "fromSide": "left",
+   "toNode": "m7",
+   "toSide": "right",
+   "toEnd": "arrow",
+   "label": ""
+  }
+ ]
+}

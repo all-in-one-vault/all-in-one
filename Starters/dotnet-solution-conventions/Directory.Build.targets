@@ -1,0 +1,16 @@
+<Project>
+  <!-- Executables get a version stamp with the commit, e.g. 1.2.3+abc1234 -->
+  <PropertyGroup Condition="'$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe'">
+    <SourceRevisionId Condition="'$(SourceRevisionId)' == '' and '$(GITHUB_SHA)' != ''">$(GITHUB_SHA.Substring(0, 7))</SourceRevisionId>
+  </PropertyGroup>
+
+  <!-- Libraries meant for AOT/trimmed apps get the analyzers that catch reflection problems -->
+  <PropertyGroup Condition="'$(IsAotCompatible)' == 'true'">
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+
+  <!-- Make InternalsVisibleTo<Project>.Tests automatic for shipped projects -->
+  <ItemGroup Condition="'$(IsTestProject)' != 'true'">
+    <InternalsVisibleTo Include="$(AssemblyName).Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+{
+  "id": "word-goal",
+  "name": "Word Goal",
+  "version": "1.0.0",
+  "minAppVersion": "1.13.0",
+  "description": "Shows today's words written against a daily goal in the status bar.",
+  "author": "Your Name",
+  "authorUrl": "https://github.com/your-name",
+  "isDesktopOnly": false
+}

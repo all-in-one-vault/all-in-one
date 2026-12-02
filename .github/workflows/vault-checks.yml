@@ -1,0 +1,26 @@
+name: Vault checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Notes, secrets and file rules
+        run: python "Notes/.tools/check_vault.py"
+      - name: AI index builds
+        run: python "Notes/.tools/build_ai_index.py"
+      - name: MCP server starts and answers
+        run: |
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"search_notes","arguments":{"query":"discord bot"}}}' \
+            | python "AI Tools/vault_mcp_server.py" | grep -q '"isError": false'

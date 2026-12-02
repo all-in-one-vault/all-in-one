@@ -1,0 +1,52 @@
+import java.util.Properties
+import java.io.FileInputStream
+
+// Release signing: android/key.properties (git-ignored) holds storeFile, storePassword, keyAlias, keyPassword.
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+}
+
+android {
+    // ... keep the generated namespace, compileSdk, defaultConfig, etc. ...
+
+    buildFeatures {
+        resValues = true // needed for resValue below on newer AGP versions
+    }
+
+    flavorDimensions += "env"
+    productFlavors {
+        create("dev") {
+            dimension = "env"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            resValue("string", "app_name", "My App Dev")
+        }
+        create("prod") {
+            dimension = "env"
+            resValue("string", "app_name", "My App")
+        }
+    }
+
+    signingConfigs {
+        create("release") {
+            if (keystorePropertiesFile.exists()) {
+                storeFile = file(keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["storePassword"] as String
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["keyPassword"] as String
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = if (keystorePropertiesFile.exists()) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug") // lets CI build release without the real key
+            }
+        }
+    }
+}

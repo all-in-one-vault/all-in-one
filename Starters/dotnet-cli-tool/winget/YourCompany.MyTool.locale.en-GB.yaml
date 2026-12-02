@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.12.0.schema.json
+PackageIdentifier: YourCompany.MyTool
+PackageVersion: 1.2.0
+PackageLocale: en-GB
+Publisher: YourCompany
+PublisherUrl: https://example.com
+PackageName: MyTool
+PackageUrl: https://github.com/YOUR_GITHUB_USER/MyTool
+License: MIT
+LicenseUrl: https://github.com/YOUR_GITHUB_USER/MyTool/blob/main/LICENSE
+ShortDescription: Find the biggest files under a folder, fast.
+Moniker: mytool
+Tags:
+  - cli
+  - disk
+  - files
+ManifestType: defaultLocale
+ManifestVersion: 1.12.0

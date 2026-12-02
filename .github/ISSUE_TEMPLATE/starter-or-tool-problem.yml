@@ -1,0 +1,23 @@
+name: Starter or tool problem
+description: A starter project, example, script, plugin or the MCP server doesn't work
+labels: [bug]
+body:
+  - type: input
+    id: what
+    attributes:
+      label: Which starter, example or tool
+      placeholder: e.g. Starters/discord-bot-ts, AI Tools/vault_mcp_server.py
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you ran and what happened
+      description: Paste the error. Remove any keys or tokens first.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS and versions
+      placeholder: e.g. Windows 11, Node 24, Python 3.12, Obsidian 1.9

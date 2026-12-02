@@ -1,0 +1,79 @@
+---
+import { PUBLIC_APP_URL } from "astro:env/client";
+import PricingCard from "@/components/PricingCard.astro";
+import { SITE } from "@/consts";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const features = [
+  { title: "Instant", body: "Starts in under 200 ms and stays out of your way in the tray." },
+  { title: "Private", body: "Everything runs locally. No account, no tracking." },
+  { title: "Keyboard first", body: "Every action has a shortcut you can change." },
+  { title: "Tiny", body: "One small signed installer. Updates itself quietly." },
+];
+
+const faqs = [
+  { q: "Does it work on Windows 10?", a: "Yes, Windows 10 22H2 and Windows 11." },
+  { q: "Is there a free version?", a: "Yes. Pro unlocks the extras and supports development." },
+  { q: "Can I get a refund?", a: "Yes, within 14 days, no questions asked." },
+];
+---
+
+<BaseLayout>
+  <section class="mx-auto max-w-6xl px-6 pb-20 pt-24 text-center">
+    <h1 class="mx-auto max-w-3xl text-balance text-4xl font-bold tracking-tight sm:text-6xl">{SITE.tagline}</h1>
+    <p class="mx-auto mt-6 max-w-2xl text-pretty text-lg text-slate-600 dark:text-slate-400">{SITE.description}</p>
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      <a href={PUBLIC_APP_URL} class="rounded-lg bg-brand-600 px-6 py-3 font-medium text-white hover:bg-brand-700">
+        Download free
+      </a>
+      <a href="/docs" class="rounded-lg border border-slate-300 px-6 py-3 font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-900">
+        Read the docs
+      </a>
+    </div>
+  </section>
+
+  <section id="features" class="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
+    <h2 class="text-center text-3xl font-bold">Why people switch</h2>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {features.map((f) => (
+        <div class="rounded-2xl border border-slate-200 p-6 dark:border-slate-800">
+          <h3 class="font-semibold">{f.title}</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">{f.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="pricing" class="mx-auto max-w-4xl scroll-mt-20 px-6 py-20">
+    <h2 class="text-center text-3xl font-bold">Simple pricing</h2>
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+      <PricingCard
+        name="Free"
+        price="£0"
+        features={["All core features", "Automatic updates", "Community support"]}
+        cta={{ label: "Download", href: PUBLIC_APP_URL }}
+      />
+      <PricingCard
+        name="Pro"
+        price="£19"
+        period="one-time"
+        highlighted
+        features={["Everything in Free", "Pro features", "Priority email support", "Use on 3 PCs"]}
+        cta={{ label: "Buy Pro", href: `${PUBLIC_APP_URL}/buy` }}
+      />
+    </div>
+    <p class="mt-4 text-center text-sm text-slate-500">Prices include VAT where applicable.</p>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-6 py-20">
+    <h2 class="text-center text-3xl font-bold">Questions</h2>
+    <div class="mt-10 divide-y divide-slate-200 dark:divide-slate-800">
+      {faqs.map((f) => (
+        <details class="group py-4">
+          <summary class="cursor-pointer font-medium">{f.q}</summary>
+          <p class="mt-2 text-slate-600 dark:text-slate-400">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

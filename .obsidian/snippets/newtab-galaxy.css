@@ -67,7 +67,7 @@
 
 /* kicker above the title */
 .workspace-leaf-content[data-type="empty"] .empty-state-container::after {
-  content: "◉  SYSTEM ONLINE   ·   BUILDER'S UNIVERSE   ·   v1.0";
+  content: "◉  SYSTEM ONLINE   ·   BUILDER'S UNIVERSE   ·   v1.2";
   position: absolute; top: 0; left: 50%; translate: -50% 0; white-space: pre;
   font: 700 11px/1 var(--font-interface, system-ui), system-ui, sans-serif; letter-spacing: .34em;
   color: #a5f3fc; padding: 7px 16px; border-radius: 999px;

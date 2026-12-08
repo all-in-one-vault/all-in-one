@@ -22,7 +22,7 @@ browser extensions, CLIs and AI-powered apps** — on your own or with an AI cod
 - Your copy is yours: edit anything, add notes, let your AI learn into it. Nothing you change is shared with anyone else.
 
 ## Community
-Updates, help and showcase: **[Join the Discord](YOUR_DISCORD_INVITE_LINK)**. Found a mistake? Use the **💬 Suggest a fix** button on any note.
+Updates, help and showcase: **[Join the Discord](https://discord.gg/qy4UKKuRJv)**. Found a mistake? Use the **💬 Suggest a fix** button on any note.
 
 **Improve the shared vault:** open an [issue](https://github.com/all-in-one-vault/all-in-one/issues/new/choose) or a pull request. Only the maintainer merges changes, so nothing reaches everyone's copy until it's reviewed. See [CONTRIBUTING.md](CONTRIBUTING.md).
 

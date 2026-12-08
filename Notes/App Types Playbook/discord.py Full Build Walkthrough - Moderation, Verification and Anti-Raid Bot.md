@@ -1349,6 +1349,9 @@ Results on 2026-12-01 (Windows, Python 3.15 in a venv, discord.py 2.7.1, aiosqli
 | `invites_disabled_until` rejected | The bot needs Manage Server; the API limits how far ahead it can be set |
 | Challenge store lost on restart | Users just press Verify again; challenges are 2-minute objects |
 | Commands not visible | Run with `--sync`; global commands appear after sync, dev-guild commands instantly |
+| `mypy --strict` rejects `overwrite.send_messages = False` ("not in `__slots__`") | Use `overwrite.update(send_messages=False, ...)` instead of attribute assignment. *(Seen extending this bot, 2026-12-02.)* |
+| Offline smoke test prints "Client has not been properly initialised" from `tasks.loop` | Expected: `before_loop` calls `wait_until_ready()` without a login. Harmless in tests; in production the loop starts after login. *(Seen 2026-12-02.)* |
+| Anti-nuke or quarantine can't act on admins | The bot's role joins at the **bottom**: the owner drags it to the top (Server Settings → Roles → Save Changes). *(Seen on a live server, 2026-12-02.)* |
 
 ## Unverified / changes fast
 - The maximum duration for `invites_disabled_until` (believed 24 h) and the exact AutoMod rule-count limits: **unverified** against today's docs.

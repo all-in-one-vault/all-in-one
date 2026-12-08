@@ -11,7 +11,7 @@ level: beginner
 
 # 🚀 Start Here
 
-**Version:** <!--aio-version-->v1.1 · 2026-12-02<!--/aio-version--> · see [[Changelog]] for what's new.
+**Version:** <!--aio-version-->v1.2 · 2026-12-08<!--/aio-version--> · see [[Changelog]] for what's new.
 
 > [!summary] Welcome, builder
 > - This vault is a **free, giant knowledge base for making things**: apps, programs, websites, tools, bots and Roblox games. It covers ideas, design, code, testing, shipping and selling.
@@ -71,7 +71,7 @@ level: beginner
 - **Found a mistake or have an idea that would help everyone?** Suggest it in the Discord, or on [GitHub](https://github.com/all-in-one-vault/all-in-one) with an issue or pull request (see [[CONTRIBUTING]]). Only the maintainer merges changes; good additions go into the next version for all users.
 
 ## 6. Community
-- **[Join the Discord](YOUR_DISCORD_INVITE_LINK)** to share what you build, ask questions, suggest notes and get updates. The badge on the graph and new-tab screens links there too.
+- **[Join the Discord](https://discord.gg/qy4UKKuRJv)** to share what you build, ask questions, suggest notes and get updates. The badge on the graph and new-tab screens links there too.
 - **Licence:** notes are CC BY-NC 4.0 (share with credit, don't sell); code is MIT (use it in your own products). See [[LICENSE]] and [[Credits and Licences]].
 
 ## 7. Updating to a new version

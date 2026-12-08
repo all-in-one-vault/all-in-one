@@ -18,7 +18,7 @@ cssclasses: [home]
 <div class="aio-stat"><b>450+</b><span>code recipes</span></div>
 <div class="aio-stat"><b>280+</b><span>feature ideas</span></div>
 </div>
-<a class="external-link aio-discord-cta" href="YOUR_DISCORD_INVITE_LINK" target="_blank" rel="noopener"><span class="aio-dc-icon"></span><span class="aio-dc-text"><b>JOIN THE DISCORD</b><span>Get updates, share what you build, ask for help, suggest notes</span></span><span class="aio-dc-go">→</span></a>
+<a class="external-link aio-discord-cta" href="https://discord.gg/qy4UKKuRJv" target="_blank" rel="noopener"><span class="aio-dc-icon"></span><span class="aio-dc-text"><b>JOIN THE DISCORD</b><span>Get updates, share what you build, ask for help, suggest notes</span></span><span class="aio-dc-go">→</span></a>
 </div>
 
 <div class="aio-label">LAUNCH PAD</div>
@@ -51,8 +51,8 @@ cssclasses: [home]
 
 <div class="aio-label">LEVEL UP · CRAFT</div>
 <div class="aio-grid">
-<a class="internal-link aio-card" data-href="AI Build Kit MOC" href="AI Build Kit MOC" style="--c:#fff1a8"><span class="aio-icon">🛠️</span><span class="aio-name">AI Build Kit</span><span class="aio-desc">31 project templates, 460+ recipes, ~680 error fixes, a premium UI polish pass, ship checklists</span><span class="aio-count">61 notes</span></a>
-<a class="internal-link aio-card" data-href="Reference Library MOC" href="Reference Library MOC" style="--c:#ffa8a8"><span class="aio-icon">📚</span><span class="aio-name">Reference Library</span><span class="aio-desc">~450 open-source repos to study, docs, standards, store rules, case studies, postmortems</span><span class="aio-count">37 notes</span></a>
+<a class="internal-link aio-card" data-href="AI Build Kit MOC" href="AI Build Kit MOC" style="--c:#fff1a8"><span class="aio-icon">🛠️</span><span class="aio-name">AI Build Kit</span><span class="aio-desc">31 project templates, 460+ recipes, about 680 error fixes, a premium UI polish pass, ship checklists</span><span class="aio-count">61 notes</span></a>
+<a class="internal-link aio-card" data-href="Reference Library MOC" href="Reference Library MOC" style="--c:#ffa8a8"><span class="aio-icon">📚</span><span class="aio-name">Reference Library</span><span class="aio-desc">about 450 open-source repos to study, docs, standards, store rules, case studies, postmortems</span><span class="aio-count">37 notes</span></a>
 <a class="internal-link aio-card" data-href="Software Architecture MOC" href="Software Architecture MOC" style="--c:#ff9ecd"><span class="aio-icon">🏛️</span><span class="aio-name">Software Architecture</span><span class="aio-desc">Patterns, state, undo/redo, plugins, error handling, concurrency</span><span class="aio-count">31 notes</span></a>
 <a class="internal-link aio-card" data-href="Languages & Tooling MOC" href="Languages & Tooling MOC" style="--c:#9ef0ff"><span class="aio-icon">⌨️</span><span class="aio-name">Languages &amp; Tooling</span><span class="aio-desc">C#, TypeScript, Python, Rust, Luau, Git, debugging, AI coding</span><span class="aio-count">33 notes</span></a>
 <a class="internal-link aio-card" data-href="Testing & Quality MOC" href="Testing & Quality MOC" style="--c:#b7ff9e"><span class="aio-icon">🧪</span><span class="aio-name">Testing &amp; Quality</span><span class="aio-desc">Test strategy, unit and UI tests, Roblox and game testing, beta testing</span><span class="aio-count">31 notes</span></a>
@@ -97,4 +97,4 @@ views:
 > [!aio-index] Star map
 > [[Start Here]] · [[Changelog]] · [[App Building Hub]] · [[AI Reference Guide]] · [[AI Index]] · [[Feature Ideas Bank]] · [[Roblox Development MOC]] · [[Web Development MOC]] · [[Desktop App Engineering MOC]] · [[App Development MOC]] · [[Game Engines & Gamedev MOC]] · [[App Types Playbook MOC]] · [[AI-Powered Apps MOC]] · [[Selling Apps MOC]] · [[AI Build Kit MOC]] · [[Reference Library MOC]] · [[Software Architecture MOC]] · [[Languages & Tooling MOC]] · [[Testing & Quality MOC]] · [[Backend & Data MOC]] · [[Product & Process MOC]] · [[UI Design MOC]] · [[UI References MOC]] · [[Player & User Psychology MOC]] · [[App Teardowns MOC]] · [[Tools & Assets MOC]] · [[Gaming Utility Apps MOC]] · [[Security Apps MOC]] · [[UI Review Checklist]]
 
-<div class="aio-foot">Made for builders · use it, share it, build something great · <a class="internal-link" data-href="Changelog" href="Changelog"><!--aio-version-->v1.1 · 2026-12-02<!--/aio-version--></a></div>
+<div class="aio-foot">Made for builders · use it, share it, build something great · <a class="internal-link" data-href="Changelog" href="Changelog"><!--aio-version-->v1.2 · 2026-12-08<!--/aio-version--></a></div>

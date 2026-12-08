@@ -738,6 +738,7 @@ A very different use: tickets are a sales pipeline, not support.
 | Two staff click Claim together | `UPDATE ... WHERE claimed_by IS NULL` gives it to one; the other sees "Already claimed" |
 | Ticket number gaps after abandoned reservations | Acceptable (numbers are ids, not counts); or allocate the number only after creation succeeds |
 | Huge transcripts | `limit: -1` fetches everything; cap at a few thousand messages for long-lived tickets |
+| Porting this to Python (discord.py 2.7.1) | The 2025 modal format works there too: `ui.Label(text=..., component=ui.TextInput(...))` added to a `ui.Modal`; persistent selects and buttons via `ui.DynamicItem` with a fixed `custom_id` template. A Python version with private-thread tickets, transcripts and ratings ran on a live server on 2026-12-02 |
 | TS2345 "Two different types with this name exist" when passing a channel to `createTranscript` in an ESM project | The library is CommonJS and resolves discord.js's CJS typings; cast as shown in `onCloseSubmit` (found by the 2026-12-01 type-check) |
 
 ## Unverified / changes fast

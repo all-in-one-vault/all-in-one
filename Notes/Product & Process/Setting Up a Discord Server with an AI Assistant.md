@@ -372,11 +372,16 @@ AI assistants setting up a server often...
 | Onboarding won't enable | Need 7 default channels with 5 sendable; Safety Check green |
 | Script fails creating announcement channels | Enable Community first |
 | Rate-limit errors in the script | Keep the sleep; build in batches |
+| Bot can't reorder or edit the roles it just made ("Missing Permissions" 50013) even with Manage Roles | The bot's own role joins at the **bottom**; new roles land above it. Person drags the bot's role to the top of Server Settings → Roles before (or after) the run, then re-run. *(Seen on a real build, 2026-12-02.)* |
+| AutoMod regex rule rejected with "Invalid Form Body" | Give every quantifier an upper bound (`{27,40}`, not `{27,}`); keep patterns plain. *(Seen 2026-12-02.)* |
+| Setting `public_updates_channel_id` refused (403) after Community setup | Community setup already set it to its own channel; rename that channel instead of switching. *(Seen 2026-12-02.)* |
+| Creating forum posts is slow | Thread creation is rate-limited (several seconds each); expect a few minutes for 6+ pinned posts |
 
 ## Unverified / changes fast
 - Create Guild removal date and wording — **unverified** (absence in docs + Pycord note).
 - No documented endpoint for enabling 2FA-for-moderation in the 2026 guild docs — absence observed 2026-12-02, **unverified** as permanent.
 - discord.py parameter names in the script (`news=`, `create_forum(available_tags=)`) — **unverified** against the current release; script syntax-checked only, not run.
+- A standard-library (urllib + REST v10) builder that also sets forum tags, AutoMod rules, onboarding questions, pinned posts and a permanent invite **was run successfully on a real server on 2026-12-02**: REST endpoints `PUT /guilds/{id}/onboarding` (prompt and option `id`s may be any new snowflake-shaped numbers) and `POST /guilds/{id}/auto-moderation/rules` worked with Manage Server + Manage Roles + Moderate Members; the bot token was typed by the person into a hidden `getpass` prompt.
 
 ## Real-world references
 - Discord's 2026 game-community guide (official order: Community → channels → roles → permissions → onboarding → safety).

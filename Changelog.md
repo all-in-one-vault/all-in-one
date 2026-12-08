@@ -1,6 +1,6 @@
 ---
 created: 2026-11-28
-updated: 2026-12-02
+updated: 2026-12-08
 tags: [vault, changelog]
 source: claude-chat
 type: guide
@@ -12,6 +12,13 @@ level: beginner
 # 📜 Changelog
 
 Your version is shown at the top of [[Start Here]] and at the bottom of [[Home]]. To update, follow *Updating to a new version* in [[Start Here]].
+
+## v1.2 · 2026-12-08
+- **Join the community:** the Discord is live at [discord.gg/qy4UKKuRJv](https://discord.gg/qy4UKKuRJv). The Home button, the badge on the graph and new tabs, and the *Suggest a fix* button all open it now.
+- **Fixed:** the *Level up · Craft* cards on [[Home]] showed raw code instead of cards.
+- **Fixed:** note titles no longer appear twice at the top of every note.
+- **Fixed:** the new-tab screen now shows the real version number.
+- **Better Discord notes, tested on a real server:** [[Setting Up a Discord Server with an AI Assistant]] has new pitfalls from a live build (bot role position, AutoMod regex limits); the discord.py moderation walkthrough and the ticket system note have tips from building a full security and support bot in Python.
 
 ## v1.1 · 2026-12-02
 - **New-version notice:** the vault now tells you when a newer version is released, with a link to download it. It checks GitHub up to twice a day, sends nothing about you and never changes your files. Turn it off, or check by hand, in Settings → All-in-One Community (or the command "Check for a new version of the vault").

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-08",
  "count": 804,
  "notes": [
   {
@@ -74,8 +74,8 @@
     "changelog"
    ],
    "verified": "",
-   "updated": "2026-12-02",
-   "words": 648
+   "updated": "2026-12-08",
+   "words": 776
   },
   {
    "title": "CONTRIBUTING",
@@ -146,7 +146,7 @@
    ],
    "verified": "",
    "updated": "2026-11-28",
-   "words": 1100
+   "words": 1102
   },
   {
    "title": "LICENSE",
@@ -6236,7 +6236,7 @@
    ],
    "verified": "2026-12-01",
    "updated": "2026-12-01",
-   "words": 6234
+   "words": 6283
   },
   {
    "title": "discord.py Full Build Walkthrough - Moderation, Verification and Anti-Raid Bot",
@@ -6274,7 +6274,7 @@
    ],
    "verified": "2026-12-01",
    "updated": "2026-12-01",
-   "words": 6982
+   "words": 7077
   },
   {
    "title": "Figma, Blender and Roblox Studio Plugins Build Guide",
@@ -14702,7 +14702,7 @@
    ],
    "verified": "2026-12-02",
    "updated": "2026-12-02",
-   "words": 3807
+   "words": 4013
   },
   {
    "title": "Solo Dev Weekly Operating System",
